@@ -1,15 +1,8 @@
 # Rex DevKit (`@rexbiswas/devkit`)
 
-**Rex DevKit** is an all-in-one, modular JavaScript and TypeScript developer toolkit designed with zero unnecessary runtime dependencies, strict type safety, and tree-shakeable ESM/CJS entry points.
+**Rex DevKit** is an all-in-one, modular JavaScript and TypeScript developer toolkit designed with zero runtime dependencies, strict type safety, and tree-shakeable ESM/CJS entry points.
 
-> **Status:** Phase 1 — Package Foundation (`v0.1.0`). Only the package metadata and `@rexbiswas/devkit` / `@rexbiswas/devkit/core` entry points are currently exposed. Additional modules are scheduled for upcoming phases.
-
-## Objectives
-
-- Provide a unified, modular toolkit across common JavaScript/TypeScript development workflows.
-- Support both **ESM** and **CommonJS** consumers with full **TypeScript** declarations.
-- Keep optional integrations (React, database drivers, AI SDKs) decoupled from the core dependency graph.
-- Enforce high code quality through strict TypeScript, automated testing, linting, and package export validation.
+> **Status:** Phase 2 — Core Utilities Engine (`v0.2.0`). The 7 core utility modules are implemented and exported from `@rexbiswas/devkit` and `@rexbiswas/devkit/core`. Additional modules (security, validation, API, React, CLI, etc.) are scheduled for upcoming phases.
 
 ## Installation
 
@@ -17,75 +10,60 @@
 npm install @rexbiswas/devkit
 ```
 
-## Initial Usage (Phase 1)
+## Usage
 
 ```ts
-import { PACKAGE_NAME, PACKAGE_VERSION } from '@rexbiswas/devkit';
-import { CORE_MODULE_NAME } from '@rexbiswas/devkit/core';
+import {
+  unique,
+  slugify,
+  deepClone,
+  formatDate,
+  clamp,
+  sleep,
+  generateUUID,
+} from '@rexbiswas/devkit';
 
-console.log(`${PACKAGE_NAME}@${PACKAGE_VERSION} (${CORE_MODULE_NAME})`);
+// Or import directly from the core subpath:
+import { chunk, debounce, retry } from '@rexbiswas/devkit/core';
+
+const items = unique([1, 2, 2, 3]); // [1, 2, 3]
+const slug = slugify('Rex DevKit Engine!'); // 'rex-devkit-engine'
+const copy = deepClone({ ok: true });
+const bounded = clamp(15, 0, 10); // 10
+const id = generateUUID();
 ```
+
+## Implemented Core Modules (`v0.2.0`)
+
+| Module     | Functions                                                                                                                            | Documentation                                |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------- |
+| **Array**  | `unique`, `chunk`, `groupBy`, `flatten`, `shuffle`, `difference`, `intersection`, `compact`, `partition`, `sortBy`                   | [docs/core/array.md](./docs/core/array.md)   |
+| **String** | `capitalize`, `camelCase`, `kebabCase`, `snakeCase`, `slugify`, `truncate`, `reverse`, `wordCount`, `escapeHTML`, `removeWhitespace` | [docs/core/string.md](./docs/core/string.md) |
+| **Object** | `deepClone`, `deepMerge`, `pick`, `omit`, `get`, `set`, `has`, `isEmpty`, `deepEqual`, `flattenObject`                               | [docs/core/object.md](./docs/core/object.md) |
+| **Date**   | `formatDate`, `timeAgo`, `dateDifference`, `addDays`, `subtractDays`, `isToday`, `isWeekend`, `startOfDay`, `endOfDay`               | [docs/core/date.md](./docs/core/date.md)     |
+| **Number** | `clamp`, `round`, `randomNumber`, `percentage`, `average`, `sum`, `min`, `max`, `formatNumber`, `formatCurrency`                     | [docs/core/number.md](./docs/core/number.md) |
+| **Async**  | `sleep`, `debounce`, `throttle`, `retry`, `timeout`, `promiseAllSettled`, `withTimeout`, `createQueue`                               | [docs/core/async.md](./docs/core/async.md)   |
+| **ID**     | `generateId`, `generateUUID`, `generateNanoId`, `generateShortId`                                                                    | [docs/core/id.md](./docs/core/id.md)         |
 
 ## Feature Roadmap
 
-The following modules are planned in the modular architecture and will be implemented in upcoming phases:
+The following modules are planned for upcoming phases:
 
-1. **Core JavaScript Utilities** (`core`) — Array, string, object, date, number, and async helpers
-2. **Security Utilities** (`security`)
-3. **API Toolkit** (`api`)
-4. **React Hooks** (`react`)
-5. **Developer CLI** (`cli`)
-6. **Debugging Utilities** (`debug`)
-7. **Database Helpers** (`database`)
-8. **Validation Utilities** (`validation`)
-9. **UI Helpers** (`ui`)
-10. **AI Utilities** (`ai`)
-11. **Storage Utilities** (`storage`)
-12. **File Utilities** (`file`)
-
-## Technology Stack
-
-- **Language:** TypeScript (strict mode, ES2022 target)
-- **Runtime / CI:** Node.js 22
-- **Bundler:** `tsdown` (ESM, CommonJS, `.d.ts`, source maps)
-- **Testing:** Vitest + `@vitest/coverage-v8`
-- **Linting & Formatting:** ESLint + `typescript-eslint` + Prettier
-- **Package Validation:** `publint` + `@arethetypeswrong/cli`
-- **CI:** GitHub Actions
+- Security & Validation Utilities (Phase 3)
+- API Toolkit, React Hooks, Developer CLI, Debugging, Database, UI, AI, Storage, and File Utilities
 
 ## Development Commands
 
 ```bash
-# Install dependencies
 npm install
-
-# Build ESM, CJS, and TypeScript declarations
 npm run build
-
-# Run TypeScript type checking
 npm run typecheck
-
-# Run unit tests
 npm test
-
-# Run tests with coverage
 npm run test:coverage
-
-# Lint and format checks
 npm run lint
 npm run format:check
-
-# Validate package exports and TypeScript types
 npm run check:package
 npm run check:types
-```
-
-## Contributing
-
-Contributions are welcome once the core foundation and Phase 2 modules open up. Please ensure all checks pass before opening a pull request:
-
-```bash
-npm run typecheck && npm test && npm run lint && npm run build && npm run check:package && npm run check:types
 ```
 
 ## License
