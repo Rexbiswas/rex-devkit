@@ -11,7 +11,7 @@ import {
 import { CORE_MODULE_NAME, chunk } from '../../dist/core/index.js';
 
 assert.equal(PACKAGE_NAME, '@rexbiswas/devkit');
-assert.equal(PACKAGE_VERSION, '0.2.0');
+assert.equal(PACKAGE_VERSION, '0.2.1');
 assert.equal(CORE_MODULE_NAME, '@rexbiswas/devkit/core');
 assert.deepEqual(unique([1, 2, 2, 3]), [1, 2, 3]);
 assert.deepEqual(chunk([1, 2, 3, 4], 2), [

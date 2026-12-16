@@ -15,7 +15,7 @@ import { CORE_MODULE_NAME as DIRECT_CORE_MODULE_NAME, chunk } from '../../src/co
 describe('@rexbiswas/devkit foundation', () => {
   it('exports the expected package name and version constants', () => {
     expect(PACKAGE_NAME).toBe('@rexbiswas/devkit');
-    expect(PACKAGE_VERSION).toBe('0.2.0');
+    expect(PACKAGE_VERSION).toBe('0.2.1');
   });
 
   it('exports the core module identifier and utilities from root and core entry points', () => {
