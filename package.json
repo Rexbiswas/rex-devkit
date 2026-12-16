@@ -21,6 +21,13 @@
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
+  "typesVersions": {
+    "*": {
+      "core": [
+        "./dist/core/index.d.ts"
+      ]
+    }
+  },
   "exports": {
     ".": {
       "import": {
@@ -45,6 +52,7 @@
   },
   "files": [
     "dist",
+    "core",
     "README.md",
     "LICENSE",
     "CHANGELOG.md"
@@ -61,7 +69,7 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "check:package": "publint",
-    "check:types": "attw --pack . --profile node16"
+    "check:types": "attw --pack ."
   },
   "devDependencies": {
     "@arethetypeswrong/cli": "^0.18.6",
