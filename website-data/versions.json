@@ -1,0 +1,28 @@
+{
+  "_generated": true,
+  "latest": "0.2.2",
+  "latestTag": "v0.2.2",
+  "versions": [
+    {
+      "version": "0.2.1",
+      "tag": "v0.2.1",
+      "date": "2026-12-16",
+      "githubReleaseUrl": "https://github.com/Rexbiswas/rex-devkit/releases/tag/v0.2.1",
+      "npmUrl": "https://www.npmjs.com/package/@rexbiswas/devkit/v/0.2.1"
+    },
+    {
+      "version": "0.2.0",
+      "tag": "v0.2.0",
+      "date": "2026-12-16",
+      "githubReleaseUrl": "https://github.com/Rexbiswas/rex-devkit/releases/tag/v0.2.0",
+      "npmUrl": "https://www.npmjs.com/package/@rexbiswas/devkit/v/0.2.0"
+    },
+    {
+      "version": "0.1.0",
+      "tag": "v0.1.0",
+      "date": "2026-12-16",
+      "githubReleaseUrl": "https://github.com/Rexbiswas/rex-devkit/releases/tag/v0.1.0",
+      "npmUrl": "https://www.npmjs.com/package/@rexbiswas/devkit/v/0.1.0"
+    }
+  ]
+}

@@ -69,7 +69,8 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "check:package": "publint",
-    "check:types": "attw --pack ."
+    "check:types": "attw --pack .",
+    "generate:website-data": "node scripts/generate-website-data.mjs"
   },
   "devDependencies": {
     "@arethetypeswrong/cli": "^0.18.6",

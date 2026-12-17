@@ -1,0 +1,355 @@
+{
+  "_generated": true,
+  "version": "0.2.2",
+  "modules": [
+    {
+      "id": "ai",
+      "name": "Ai",
+      "status": "planned",
+      "importPath": null,
+      "submodules": []
+    },
+    {
+      "id": "api",
+      "name": "Api",
+      "status": "planned",
+      "importPath": null,
+      "submodules": []
+    },
+    {
+      "id": "cli",
+      "name": "Cli",
+      "status": "planned",
+      "importPath": null,
+      "submodules": []
+    },
+    {
+      "id": "core",
+      "name": "Core JavaScript Utilities",
+      "status": "implemented",
+      "importPath": "@rexbiswas/devkit/core",
+      "submodules": [
+        {
+          "id": "array",
+          "name": "Array",
+          "importPath": "@rexbiswas/devkit",
+          "subpathImport": "@rexbiswas/devkit/core",
+          "status": "implemented",
+          "functionCount": 10,
+          "functions": [
+            "unique",
+            "chunk",
+            "groupBy",
+            "flatten",
+            "shuffle",
+            "difference",
+            "intersection",
+            "compact",
+            "partition",
+            "sortBy"
+          ]
+        },
+        {
+          "id": "string",
+          "name": "String",
+          "importPath": "@rexbiswas/devkit",
+          "subpathImport": "@rexbiswas/devkit/core",
+          "status": "implemented",
+          "functionCount": 10,
+          "functions": [
+            "capitalize",
+            "camelCase",
+            "kebabCase",
+            "snakeCase",
+            "slugify",
+            "truncate",
+            "reverse",
+            "wordCount",
+            "escapeHTML",
+            "removeWhitespace"
+          ]
+        },
+        {
+          "id": "object",
+          "name": "Object",
+          "importPath": "@rexbiswas/devkit",
+          "subpathImport": "@rexbiswas/devkit/core",
+          "status": "implemented",
+          "functionCount": 10,
+          "functions": [
+            "deepClone",
+            "deepMerge",
+            "pick",
+            "omit",
+            "get",
+            "set",
+            "has",
+            "isEmpty",
+            "deepEqual",
+            "flattenObject"
+          ]
+        },
+        {
+          "id": "date",
+          "name": "Date",
+          "importPath": "@rexbiswas/devkit",
+          "subpathImport": "@rexbiswas/devkit/core",
+          "status": "implemented",
+          "functionCount": 9,
+          "functions": [
+            "formatDate",
+            "timeAgo",
+            "dateDifference",
+            "addDays",
+            "subtractDays",
+            "isToday",
+            "isWeekend",
+            "startOfDay",
+            "endOfDay"
+          ]
+        },
+        {
+          "id": "number",
+          "name": "Number",
+          "importPath": "@rexbiswas/devkit",
+          "subpathImport": "@rexbiswas/devkit/core",
+          "status": "implemented",
+          "functionCount": 10,
+          "functions": [
+            "clamp",
+            "round",
+            "randomNumber",
+            "percentage",
+            "average",
+            "sum",
+            "min",
+            "max",
+            "formatNumber",
+            "formatCurrency"
+          ]
+        },
+        {
+          "id": "async",
+          "name": "Async",
+          "importPath": "@rexbiswas/devkit",
+          "subpathImport": "@rexbiswas/devkit/core",
+          "status": "implemented",
+          "functionCount": 8,
+          "functions": [
+            "sleep",
+            "debounce",
+            "throttle",
+            "retry",
+            "timeout",
+            "promiseAllSettled",
+            "withTimeout",
+            "createQueue"
+          ]
+        },
+        {
+          "id": "id",
+          "name": "Id",
+          "importPath": "@rexbiswas/devkit",
+          "subpathImport": "@rexbiswas/devkit/core",
+          "status": "implemented",
+          "functionCount": 4,
+          "functions": [
+            "generateId",
+            "generateUUID",
+            "generateNanoId",
+            "generateShortId"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "database",
+      "name": "Database",
+      "status": "planned",
+      "importPath": null,
+      "submodules": []
+    },
+    {
+      "id": "debug",
+      "name": "Debug",
+      "status": "planned",
+      "importPath": null,
+      "submodules": []
+    },
+    {
+      "id": "file",
+      "name": "File",
+      "status": "planned",
+      "importPath": null,
+      "submodules": []
+    },
+    {
+      "id": "react",
+      "name": "React",
+      "status": "planned",
+      "importPath": null,
+      "submodules": []
+    },
+    {
+      "id": "security",
+      "name": "Security",
+      "status": "planned",
+      "importPath": null,
+      "submodules": []
+    },
+    {
+      "id": "storage",
+      "name": "Storage",
+      "status": "planned",
+      "importPath": null,
+      "submodules": []
+    },
+    {
+      "id": "ui",
+      "name": "Ui",
+      "status": "planned",
+      "importPath": null,
+      "submodules": []
+    },
+    {
+      "id": "validation",
+      "name": "Validation",
+      "status": "planned",
+      "importPath": null,
+      "submodules": []
+    }
+  ],
+  "coreSubmodules": [
+    {
+      "id": "array",
+      "name": "Array",
+      "importPath": "@rexbiswas/devkit",
+      "subpathImport": "@rexbiswas/devkit/core",
+      "status": "implemented",
+      "functionCount": 10,
+      "functions": [
+        "unique",
+        "chunk",
+        "groupBy",
+        "flatten",
+        "shuffle",
+        "difference",
+        "intersection",
+        "compact",
+        "partition",
+        "sortBy"
+      ]
+    },
+    {
+      "id": "string",
+      "name": "String",
+      "importPath": "@rexbiswas/devkit",
+      "subpathImport": "@rexbiswas/devkit/core",
+      "status": "implemented",
+      "functionCount": 10,
+      "functions": [
+        "capitalize",
+        "camelCase",
+        "kebabCase",
+        "snakeCase",
+        "slugify",
+        "truncate",
+        "reverse",
+        "wordCount",
+        "escapeHTML",
+        "removeWhitespace"
+      ]
+    },
+    {
+      "id": "object",
+      "name": "Object",
+      "importPath": "@rexbiswas/devkit",
+      "subpathImport": "@rexbiswas/devkit/core",
+      "status": "implemented",
+      "functionCount": 10,
+      "functions": [
+        "deepClone",
+        "deepMerge",
+        "pick",
+        "omit",
+        "get",
+        "set",
+        "has",
+        "isEmpty",
+        "deepEqual",
+        "flattenObject"
+      ]
+    },
+    {
+      "id": "date",
+      "name": "Date",
+      "importPath": "@rexbiswas/devkit",
+      "subpathImport": "@rexbiswas/devkit/core",
+      "status": "implemented",
+      "functionCount": 9,
+      "functions": [
+        "formatDate",
+        "timeAgo",
+        "dateDifference",
+        "addDays",
+        "subtractDays",
+        "isToday",
+        "isWeekend",
+        "startOfDay",
+        "endOfDay"
+      ]
+    },
+    {
+      "id": "number",
+      "name": "Number",
+      "importPath": "@rexbiswas/devkit",
+      "subpathImport": "@rexbiswas/devkit/core",
+      "status": "implemented",
+      "functionCount": 10,
+      "functions": [
+        "clamp",
+        "round",
+        "randomNumber",
+        "percentage",
+        "average",
+        "sum",
+        "min",
+        "max",
+        "formatNumber",
+        "formatCurrency"
+      ]
+    },
+    {
+      "id": "async",
+      "name": "Async",
+      "importPath": "@rexbiswas/devkit",
+      "subpathImport": "@rexbiswas/devkit/core",
+      "status": "implemented",
+      "functionCount": 8,
+      "functions": [
+        "sleep",
+        "debounce",
+        "throttle",
+        "retry",
+        "timeout",
+        "promiseAllSettled",
+        "withTimeout",
+        "createQueue"
+      ]
+    },
+    {
+      "id": "id",
+      "name": "Id",
+      "importPath": "@rexbiswas/devkit",
+      "subpathImport": "@rexbiswas/devkit/core",
+      "status": "implemented",
+      "functionCount": 4,
+      "functions": [
+        "generateId",
+        "generateUUID",
+        "generateNanoId",
+        "generateShortId"
+      ]
+    }
+  ]
+}

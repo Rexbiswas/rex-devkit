@@ -1,24 +1,42 @@
-
 name: Publish Rex DevKit
 
 on:
   push:
     tags:
       - "v*"
+  workflow_dispatch:
+    inputs:
+      ref_tag:
+        description: "Release tag to sync (e.g. v0.2.2)"
+        required: true
+        type: string
+      skip_npm_publish:
+        description: "Skip npm publish (use for retrying website sync only)"
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: read
 
 jobs:
   publish:
+    name: Validate & Publish to npm
     runs-on: ubuntu-latest
 
     permissions:
       contents: read
       id-token: write
 
+    outputs:
+      version: ${{ steps.meta.outputs.version }}
+      tag: ${{ steps.meta.outputs.tag }}
+      npm_status: ${{ steps.npm-pub.outputs.status }}
+
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'workflow_dispatch' && inputs.ref_tag || github.ref }}
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -29,10 +47,18 @@ jobs:
       - name: Upgrade npm
         run: npm install --global npm@latest
 
-      - name: Verify release tag
+      - name: Verify release tag matches package.json
+        id: meta
         run: |
-          VERSION="v$(node -p "require('./package.json').version")"
-          test "$VERSION" = "$GITHUB_REF_NAME"
+          PKG_VERSION="$(node -p "require('./package.json').version")"
+          EXPECTED_TAG="v${PKG_VERSION}"
+          ACTUAL_TAG="${{ github.event_name == 'workflow_dispatch' && inputs.ref_tag || github.ref_name }}"
+          if [ "$EXPECTED_TAG" != "$ACTUAL_TAG" ]; then
+            echo "::error::Tag mismatch: package.json is ${EXPECTED_TAG}, ref is ${ACTUAL_TAG}"
+            exit 1
+          fi
+          echo "version=${PKG_VERSION}" >> "$GITHUB_OUTPUT"
+          echo "tag=${ACTUAL_TAG}" >> "$GITHUB_OUTPUT"
 
       - name: Install dependencies
         run: npm ci
@@ -44,5 +70,103 @@ jobs:
       - run: npm run check:package
       - run: npm run check:types
 
-      - name: Publish to npm
-        run: npm publish
+      - name: Publish to npm via OIDC Trusted Publishing
+        id: npm-pub
+        if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.skip_npm_publish) }}
+        run: |
+          npm publish
+          echo "status=published" >> "$GITHUB_OUTPUT"
+
+      - name: Confirm npm publication
+        run: |
+          PKG_NAME="$(node -p "require('./package.json').name")"
+          PKG_VERSION="${{ steps.meta.outputs.version }}"
+          for i in 1 2 3 4 5; do
+            PUBLISHED="$(npm view "${PKG_NAME}@${PKG_VERSION}" version 2>/dev/null || true)"
+            if [ "$PUBLISHED" = "$PKG_VERSION" ]; then
+              echo "Confirmed ${PKG_NAME}@${PKG_VERSION} on npm."
+              exit 0
+            fi
+            echo "Waiting for npm registry propagation (attempt $i/5)..."
+            sleep 5
+          done
+          echo "::error::Could not confirm ${PKG_NAME}@${PKG_VERSION} on npm."
+          exit 1
+
+  sync-website:
+    name: Generate Metadata & Sync rexdev-web
+    needs: publish
+    if: success()
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout rex-devkit
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.publish.outputs.tag }}
+          path: rex-devkit
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22.14.0"
+
+      - name: Install rex-devkit dependencies & generate website metadata
+        working-directory: rex-devkit
+        run: |
+          npm ci
+          npm run generate:website-data
+
+      - name: Verify WEBSITE_SYNC_TOKEN is configured
+        env:
+          SYNC_TOKEN: ${{ secrets.WEBSITE_SYNC_TOKEN }}
+        run: |
+          if [ -z "$SYNC_TOKEN" ]; then
+            echo "::error::npm publish succeeded, but WEBSITE_SYNC_TOKEN is not set. Re-run with workflow_dispatch (skip_npm_publish=true) after adding the secret."
+            exit 1
+          fi
+
+      - name: Checkout rexdev-web
+        uses: actions/checkout@v4
+        with:
+          repository: Rexbiswas/rexdev-web
+          ref: main
+          token: ${{ secrets.WEBSITE_SYNC_TOKEN }}
+          path: rexdev-web
+
+      - name: Sync generated metadata & package version to rexdev-web
+        run: |
+          mkdir -p rexdev-web/src/generated
+          cp rex-devkit/website-data/*.json rexdev-web/src/generated/
+
+      - name: Update @rexbiswas/devkit in rexdev-web
+        working-directory: rexdev-web
+        run: |
+          PKG_VERSION="${{ needs.publish.outputs.version }}"
+          npm install "@rexbiswas/devkit@${PKG_VERSION}" --save-exact || echo "Proceeding with metadata sync; npm install will retry on next run if registry cache lags."
+
+      - name: Commit and push synchronized metadata to rexdev-web
+        working-directory: rexdev-web
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/generated package.json package-lock.json
+          if git diff --staged --quiet; then
+            echo "No changes to sync in rexdev-web."
+          else
+            git commit -m "chore(sync): sync @rexbiswas/devkit v${{ needs.publish.outputs.version }} metadata"
+            git push origin main
+          fi
+
+      - name: Write Release Status Report
+        if: always()
+        run: |
+          {
+            echo "## Rex DevKit Release & Sync Report"
+            echo "- **Package Version:** \`v${{ needs.publish.outputs.version }}\`"
+            echo "- **Release Tag:** \`${{ needs.publish.outputs.tag }}\`"
+            echo "- **Commit:** \`${{ github.sha }}\`"
+            echo "- **npm Publication:** ${{ needs.publish.result }}"
+            echo "- **Website Sync (rexdev-web):** ${{ job.status }}"
+            echo "- **Workflow Run:** ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          } >> "$GITHUB_STEP_SUMMARY"

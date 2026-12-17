@@ -1,0 +1,1633 @@
+{
+  "_generated": true,
+  "version": "0.2.2",
+  "functionCount": 61,
+  "entries": [
+    {
+      "name": "PACKAGE_NAME",
+      "kind": "constant",
+      "module": "shared",
+      "importPath": "@rexbiswas/devkit",
+      "subpathImport": null,
+      "signature": "const PACKAGE_NAME: \"@rexbiswas/devkit\"",
+      "parameters": [],
+      "returnType": "\"@rexbiswas/devkit\"",
+      "description": "Package-level identity constants for Rex DevKit.",
+      "browserCompatible": true,
+      "status": "implemented"
+    },
+    {
+      "name": "PACKAGE_VERSION",
+      "kind": "constant",
+      "module": "shared",
+      "importPath": "@rexbiswas/devkit",
+      "subpathImport": null,
+      "signature": "const PACKAGE_VERSION: \"0.2.1\"",
+      "parameters": [],
+      "returnType": "\"0.2.1\"",
+      "description": "Current semantic version of the Rex DevKit package.",
+      "browserCompatible": true,
+      "status": "implemented"
+    },
+    {
+      "name": "CORE_MODULE_NAME",
+      "kind": "constant",
+      "module": "root",
+      "importPath": "@rexbiswas/devkit",
+      "subpathImport": "@rexbiswas/devkit/core",
+      "signature": "const CORE_MODULE_NAME: \"@rexbiswas/devkit/core\"",
+      "parameters": [],
+      "returnType": "\"@rexbiswas/devkit/core\"",
+      "description": "Identifier for the Rex DevKit core module.",
+      "browserCompatible": true,
+      "status": "implemented"
+    },
+    {
+      "name": "unique",
+      "kind": "function",
+      "module": "array",
+      "importPath": "@rexbiswas/devkit",
+      "subpathImport": "@rexbiswas/devkit/core",
+      "signature": "unique<T>(array: readonly T[], keySelector?: (item: T) => unknown): T[]",
+      "parameters": [
+        {
+          "name": "array",
+          "type": "readonly T[]",
+          "optional": false
+        },
+        {
+          "name": "keySelector",
+          "type": "((item: T) => unknown) | undefined",
+          "optional": true
+        }
+      ],
+      "returnType": "T[]",
+      "description": "Returns a new array containing only unique elements, preserving first-seen order.\n\nBy default, equality uses JavaScript `Set` semantics (SameValueZero).\nWhen `keySelector` is provided, uniqueness is determined by the selected key.",
+      "browserCompatible": true,
+      "status": "implemented"
+    },
+    {
+      "name": "chunk",
+      "kind": "function",
+      "module": "array",
+      "importPath": "@rexbiswas/devkit",
+      "subpathImport": "@rexbiswas/devkit/core",
+      "signature": "chunk<T>(array: readonly T[], size: number): T[][]",
+      "parameters": [
+        {
+          "name": "array",
+          "type": "readonly T[]",
+          "optional": false
+        },
+        {
+          "name": "size",
+          "type": "number",
+          "optional": false
+        }
+      ],
+      "returnType": "T[][]",
+      "description": "Splits an array into chunks of a specified positive integer size without mutating the input.",
+      "browserCompatible": true,
+      "status": "implemented"
+    },
+    {
+      "name": "groupBy",
+      "kind": "function",
+      "module": "array",
+      "importPath": "@rexbiswas/devkit",
+      "subpathImport": "@rexbiswas/devkit/core",
+      "signature": "groupBy<T, K extends PropertyKey>(array: readonly T[], keySelector: (item: T, index: number) => K): Record<K, T[]>",
+      "parameters": [
+        {
+          "name": "array",
+          "type": "readonly T[]",
+          "optional": false
+        },
+        {
+          "name": "keySelector",
+          "type": "(item: T, index: number) => K",
+          "optional": false
+        }
+      ],
+      "returnType": "Record<K, T[]>",
+      "description": "Groups elements of an array into an object keyed by the result of `keySelector`.\n\nPreserves the relative order of items within each group and safely defines\nproperties to prevent prototype pollution.",
+      "browserCompatible": true,
+      "status": "implemented"
+    },
+    {
+      "name": "flatten",
+      "kind": "function",
+      "module": "array",
+      "importPath": "@rexbiswas/devkit",
+      "subpathImport": "@rexbiswas/devkit/core",
+      "signature": "flatten<T = unknown>(array: readonly unknown[], depth?: number): T[]",
+      "parameters": [
+        {
+          "name": "array",
+          "type": "readonly unknown[]",
+          "optional": false
+        },
+        {
+          "name": "depth",
+          "type": "number",
+          "optional": true
+        }
+      ],
+      "returnType": "T[]",
+      "description": "Flattens nested arrays up to the specified `depth` (default `1`) without mutating the input.\n\nSupports `Infinity` for full recursive flattening.",
+      "browserCompatible": true,
+      "status": "implemented"
+    },
+    {
+      "name": "shuffle",
+      "kind": "function",
+      "module": "array",
+      "importPath": "@rexbiswas/devkit",
+      "subpathImport": "@rexbiswas/devkit/core",
+      "signature": "shuffle<T>(array: readonly T[]): T[]",
+      "parameters": [
+        {
+          "name": "array",
+          "type": "readonly T[]",
+          "optional": false
+        }
+      ],
+      "returnType": "T[]",
+      "description": "Returns a new array with elements shuffled using the Fisher-Yates (Knuth) algorithm.\n\nDoes not mutate the input array. Note: uses `Math.random()` and is intended for\ngeneral-purpose ordering rather than cryptographic randomness.",
+      "browserCompatible": true,
+      "status": "implemented"
+    },
+    {
+      "name": "difference",
+      "kind": "function",
+      "module": "array",
+      "importPath": "@rexbiswas/devkit",
+      "subpathImport": "@rexbiswas/devkit/core",
+      "signature": "difference<T>(array: readonly T[], values: readonly T[]): T[]",
+      "parameters": [
+        {
+          "name": "array",
+          "type": "readonly T[]",
+          "optional": false
+        },
+        {
+          "name": "values",
+          "type": "readonly T[]",
+          "optional": false
+        }
+      ],
+      "returnType": "T[]",
+      "description": "Returns a new array containing elements from `array` that are not present in `values`.\n\nEquality uses JavaScript `Set` semantics (SameValueZero), preserving the order of `array`.",
+      "browserCompatible": true,
+      "status": "implemented"
+    },
+    {
+      "name": "intersection",
+      "kind": "function",
+      "module": "array",
+      "importPath": "@rexbiswas/devkit",
+      "subpathImport": "@rexbiswas/devkit/core",
+      "signature": "intersection<T>(array: readonly T[], values: readonly T[]): T[]",
+      "parameters": [
+        {
+          "name": "array",
+          "type": "readonly T[]",
+          "optional": false
+        },
+        {
+          "name": "values",
+          "type": "readonly T[]",
+          "optional": false
+        }
+      ],
+      "returnType": "T[]",
+      "description": "Returns a new array of unique elements that exist in both `array` and `values`.\n\nEquality uses JavaScript `Set` semantics (SameValueZero), preserving first-seen order from `array`.",
+      "browserCompatible": true,
+      "status": "implemented"
+    },
+    {
+      "name": "compact",
+      "kind": "function",
+      "module": "array",
+      "importPath": "@rexbiswas/devkit",
+      "subpathImport": "@rexbiswas/devkit/core",
+      "signature": "compact<T>(array: readonly T[]): Exclude<T, Falsy>[]",
+      "parameters": [
+        {
+          "name": "array",
+          "type": "readonly T[]",
+          "optional": false
+        }
+      ],
+      "returnType": "Exclude<T, Falsy>[]",
+      "description": "Returns a new array with all falsy values (`false`, `null`, `0`, `0n`, `\"\"`, `undefined`, `NaN`) removed.",
+      "browserCompatible": true,
+      "status": "implemented"
+    },
+    {
+      "name": "partition",
+      "kind": "function",
+      "module": "array",
+      "importPath": "@rexbiswas/devkit",
+      "subpathImport": "@rexbiswas/devkit/core",
+      "signature": "partition<T>(array: readonly T[], predicate: (item: T, index: number) => boolean): [T[], T[]]",
+      "parameters": [
+        {
+          "name": "array",
+          "type": "readonly T[]",
+          "optional": false
+        },
+        {
+          "name": "predicate",
+          "type": "(item: T, index: number) => boolean",
+          "optional": false
+        }
+      ],
+      "returnType": "[T[], T[]]",
+      "description": "Splits an array into a `[matching, nonMatching]` tuple based on `predicate` without mutating the input.",
+      "browserCompatible": true,
+      "status": "implemented"
+    },
+    {
+      "name": "sortBy",
+      "kind": "function",
+      "module": "array",
+      "importPath": "@rexbiswas/devkit",
+      "subpathImport": "@rexbiswas/devkit/core",
+      "signature": "sortBy<T>(array: readonly T[], selector: keyof T | ((item: T) => SortKey), order?: SortOrder): T[]",
+      "parameters": [
+        {
+          "name": "array",
+          "type": "readonly T[]",
+          "optional": false
+        },
+        {
+          "name": "selector",
+          "type": "keyof T | ((item: T) => SortKey)",
+          "optional": false
+        },
+        {
+          "name": "order",
+          "type": "SortOrder",
+          "optional": true
+        }
+      ],
+      "returnType": "T[]",
+      "description": "Returns a new array sorted by a property key or selector function without mutating the input.\n\nSorting behavior:\n- `null` and `undefined` values are always placed at the end regardless of sort order.\n- `Date` values are compared by timestamp (`getTime()`).\n- Numbers, booleans, and strings are compared using standard relational operators (`<`, `>`).\n- Relative order of equal keys is preserved (stable sort in ES2019+).",
+      "browserCompatible": true,
+      "status": "implemented"
+    },
+    {
+      "name": "capitalize",
+      "kind": "function",
+      "module": "string",
+      "importPath": "@rexbiswas/devkit",
+      "subpathImport": "@rexbiswas/devkit/core",
+      "signature": "capitalize(str: string, lowerRest?: boolean): string",
+      "parameters": [
+        {
+          "name": "str",
+          "type": "string",
+          "optional": false
+        },
+        {
+          "name": "lowerRest",
+          "type": "boolean",
+          "optional": true
+        }
+      ],
+      "returnType": "string",
+      "description": "Capitalizes the first Unicode code point of a string.\n\nBy default, the remaining characters are lowercased (`lowerRest = true`).\nPass `lowerRest = false` to preserve the casing of the remaining characters.",
+      "browserCompatible": true,
+      "status": "implemented"
+    },
+    {
+      "name": "camelCase",
+      "kind": "function",
+      "module": "string",
+      "importPath": "@rexbiswas/devkit",
+      "subpathImport": "@rexbiswas/devkit/core",
+      "signature": "camelCase(str: string): string",
+      "parameters": [
+        {
+          "name": "str",
+          "type": "string",
+          "optional": false
+        }
+      ],
+      "returnType": "string",
+      "description": "Converts a string to `camelCase`.\n\nHandles spaces, hyphens, underscores, PascalCase, and Unicode letters.",
+      "browserCompatible": true,
+      "status": "implemented"
+    },
+    {
+      "name": "kebabCase",
+      "kind": "function",
+      "module": "string",
+      "importPath": "@rexbiswas/devkit",
+      "subpathImport": "@rexbiswas/devkit/core",
+      "signature": "kebabCase(str: string): string",
+      "parameters": [
+        {
+          "name": "str",
+          "type": "string",
+          "optional": false
+        }
+      ],
+      "returnType": "string",
+      "description": "Converts a string to `kebab-case`.\n\nHandles spaces, underscores, camelCase, PascalCase, and Unicode letters.",
+      "browserCompatible": true,
+      "status": "implemented"
+    },
+    {
+      "name": "snakeCase",
+      "kind": "function",
+      "module": "string",
+      "importPath": "@rexbiswas/devkit",
+      "subpathImport": "@rexbiswas/devkit/core",
+      "signature": "snakeCase(str: string): string",
+      "parameters": [
+        {
+          "name": "str",
+          "type": "string",
+          "optional": false
+        }
+      ],
+      "returnType": "string",
+      "description": "Converts a string to `snake_case`.\n\nHandles spaces, hyphens, camelCase, PascalCase, and Unicode letters.",
+      "browserCompatible": true,
+      "status": "implemented"
+    },
+    {
+      "name": "slugify",
+      "kind": "function",
+      "module": "string",
+      "importPath": "@rexbiswas/devkit",
+      "subpathImport": "@rexbiswas/devkit/core",
+      "signature": "slugify(str: string, separator?: string): string",
+      "parameters": [
+        {
+          "name": "str",
+          "type": "string",
+          "optional": false
+        },
+        {
+          "name": "separator",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "returnType": "string",
+      "description": "Converts a string into a predictable URL-friendly slug.\n\nNormalizes Unicode characters using NFKD, strips combining diacritical marks,\nlowercases ASCII/Unicode characters, replaces non-alphanumeric runs with\n`separator` (default `\"-\"`), and trims leading/trailing separators.",
+      "browserCompatible": true,
+      "status": "implemented"
+    },
+    {
+      "name": "truncate",
+      "kind": "function",
+      "module": "string",
+      "importPath": "@rexbiswas/devkit",
+      "subpathImport": "@rexbiswas/devkit/core",
+      "signature": "truncate(str: string, maxLength: number, suffix?: string): string",
+      "parameters": [
+        {
+          "name": "str",
+          "type": "string",
+          "optional": false
+        },
+        {
+          "name": "maxLength",
+          "type": "number",
+          "optional": false
+        },
+        {
+          "name": "suffix",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "returnType": "string",
+      "description": "Truncates a string to at most `maxLength` Unicode code points, appending `suffix` (default `\"...\"`)\nwhen truncation occurs.\n\nIf `maxLength` is shorter than or equal to the suffix length, only the suffix (truncated to `maxLength`)\nis returned.",
+      "browserCompatible": true,
+      "status": "implemented"
+    },
+    {
+      "name": "reverse",
+      "kind": "function",
+      "module": "string",
+      "importPath": "@rexbiswas/devkit",
+      "subpathImport": "@rexbiswas/devkit/core",
+      "signature": "reverse(str: string): string",
+      "parameters": [
+        {
+          "name": "str",
+          "type": "string",
+          "optional": false
+        }
+      ],
+      "returnType": "string",
+      "description": "Reverses a string by Unicode code points so surrogate pairs (e.g., emojis) are not corrupted.",
+      "browserCompatible": true,
+      "status": "implemented"
+    },
+    {
+      "name": "wordCount",
+      "kind": "function",
+      "module": "string",
+      "importPath": "@rexbiswas/devkit",
+      "subpathImport": "@rexbiswas/devkit/core",
+      "signature": "wordCount(str: string): number",
+      "parameters": [
+        {
+          "name": "str",
+          "type": "string",
+          "optional": false
+        }
+      ],
+      "returnType": "number",
+      "description": "Counts the number of whitespace-delimited words in a string.\n\nReturns `0` for empty or whitespace-only strings.",
+      "browserCompatible": true,
+      "status": "implemented"
+    },
+    {
+      "name": "escapeHTML",
+      "kind": "function",
+      "module": "string",
+      "importPath": "@rexbiswas/devkit",
+      "subpathImport": "@rexbiswas/devkit/core",
+      "signature": "escapeHTML(str: string): string",
+      "parameters": [
+        {
+          "name": "str",
+          "type": "string",
+          "optional": false
+        }
+      ],
+      "returnType": "string",
+      "description": "Escapes the five core HTML special characters (`&`, `<`, `>`, `\"`, `'`) into HTML entities.\n\nSecurity note: HTML entity escaping is intended for plain text interpolation inside HTML\nelements or quoted attributes. It is NOT a complete XSS protection mechanism for unsafe contexts\nsuch as `href=\"javascript:...\"`, unquoted attributes, inline `<script>` blocks, or CSS.",
+      "browserCompatible": true,
+      "status": "implemented"
+    },
+    {
+      "name": "removeWhitespace",
+      "kind": "function",
+      "module": "string",
+      "importPath": "@rexbiswas/devkit",
+      "subpathImport": "@rexbiswas/devkit/core",
+      "signature": "removeWhitespace(str: string): string",
+      "parameters": [
+        {
+          "name": "str",
+          "type": "string",
+          "optional": false
+        }
+      ],
+      "returnType": "string",
+      "description": "Removes all whitespace characters (spaces, tabs, newlines, Unicode whitespace) from a string.",
+      "browserCompatible": true,
+      "status": "implemented"
+    },
+    {
+      "name": "deepClone",
+      "kind": "function",
+      "module": "object",
+      "importPath": "@rexbiswas/devkit",
+      "subpathImport": "@rexbiswas/devkit/core",
+      "signature": "deepClone<T>(value: T): T",
+      "parameters": [
+        {
+          "name": "value",
+          "type": "T",
+          "optional": false
+        }
+      ],
+      "returnType": "T",
+      "description": "Creates a deep clone of `value`.\n\nUses `globalThis.structuredClone` when available. Supported data types include\nprimitives, plain objects, arrays, `Date`, `RegExp`, `Map`, `Set`, typed arrays,\n`ArrayBuffer`, and circular references. Functions, symbols, and DOM nodes are not cloneable.",
+      "browserCompatible": true,
+      "status": "implemented"
+    },
+    {
+      "name": "deepMerge",
+      "kind": "function",
+      "module": "object",
+      "importPath": "@rexbiswas/devkit",
+      "subpathImport": "@rexbiswas/devkit/core",
+      "signature": "deepMerge<T extends Record<string, unknown>>(target: T, ...sources: Record<string, unknown>[]): Record<string, unknown>",
+      "parameters": [
+        {
+          "name": "target",
+          "type": "T",
+          "optional": false
+        },
+        {
+          "name": "sources",
+          "type": "Record<string, unknown>[]",
+          "optional": false
+        }
+      ],
+      "returnType": "Record<string, unknown>",
+      "description": "Deeply merges one or more source objects into a new object without mutating any input.\n\nMerge behavior:\n- Plain objects are merged recursively.\n- Arrays and primitive values in later sources replace earlier values (arrays are cloned).\n- `undefined` values in sources do not overwrite defined target values.\n- Dangerous keys (`__proto__`, `constructor`, `prototype`) are ignored to prevent prototype pollution.",
+      "browserCompatible": true,
+      "status": "implemented"
+    },
+    {
+      "name": "pick",
+      "kind": "function",
+      "module": "object",
+      "importPath": "@rexbiswas/devkit",
+      "subpathImport": "@rexbiswas/devkit/core",
+      "signature": "pick<T extends object, K extends keyof T>(obj: T, keys: readonly K[]): Pick<T, K>",
+      "parameters": [
+        {
+          "name": "obj",
+          "type": "T",
+          "optional": false
+        },
+        {
+          "name": "keys",
+          "type": "readonly K[]",
+          "optional": false
+        }
+      ],
+      "returnType": "Pick<T, K>",
+      "description": "Returns a new object containing only the specified own properties from `obj`.",
+      "browserCompatible": true,
+      "status": "implemented"
+    },
+    {
+      "name": "omit",
+      "kind": "function",
+      "module": "object",
+      "importPath": "@rexbiswas/devkit",
+      "subpathImport": "@rexbiswas/devkit/core",
+      "signature": "omit<T extends object, K extends keyof T>(obj: T, keys: readonly K[]): Omit<T, K>",
+      "parameters": [
+        {
+          "name": "obj",
+          "type": "T",
+          "optional": false
+        },
+        {
+          "name": "keys",
+          "type": "readonly K[]",
+          "optional": false
+        }
+      ],
+      "returnType": "Omit<T, K>",
+      "description": "Returns a new object with the specified own properties excluded.",
+      "browserCompatible": true,
+      "status": "implemented"
+    },
+    {
+      "name": "get",
+      "kind": "function",
+      "module": "object",
+      "importPath": "@rexbiswas/devkit",
+      "subpathImport": "@rexbiswas/devkit/core",
+      "signature": "get<T = unknown>(obj: unknown, path: string | readonly (string | number)[], defaultValue?: T): T",
+      "parameters": [
+        {
+          "name": "obj",
+          "type": "unknown",
+          "optional": false
+        },
+        {
+          "name": "path",
+          "type": "string | readonly (string | number)[]",
+          "optional": false
+        },
+        {
+          "name": "defaultValue",
+          "type": "T | undefined",
+          "optional": true
+        }
+      ],
+      "returnType": "T",
+      "description": "Safely retrieves a nested property value at `path` (dot/bracket notation or segment array).\n\nReturns `defaultValue` if the path does not exist or resolves to `undefined`.\nBlocks access to dangerous prototype keys (`__proto__`, `constructor`, `prototype`).",
+      "browserCompatible": true,
+      "status": "implemented"
+    },
+    {
+      "name": "set",
+      "kind": "function",
+      "module": "object",
+      "importPath": "@rexbiswas/devkit",
+      "subpathImport": "@rexbiswas/devkit/core",
+      "signature": "set<T extends Record<string, unknown>>(obj: T, path: string | readonly (string | number)[], value: unknown): T",
+      "parameters": [
+        {
+          "name": "obj",
+          "type": "T",
+          "optional": false
+        },
+        {
+          "name": "path",
+          "type": "string | readonly (string | number)[]",
+          "optional": false
+        },
+        {
+          "name": "value",
+          "type": "unknown",
+          "optional": false
+        }
+      ],
+      "returnType": "T",
+      "description": "Returns a new object with `value` set at the nested `path` without mutating `obj`.\n\nThrows an `Error` if `path` contains dangerous prototype pollution keys\n(`__proto__`, `constructor`, `prototype`).",
+      "browserCompatible": true,
+      "status": "implemented"
+    },
+    {
+      "name": "has",
+      "kind": "function",
+      "module": "object",
+      "importPath": "@rexbiswas/devkit",
+      "subpathImport": "@rexbiswas/devkit/core",
+      "signature": "has(obj: unknown, path: string | readonly (string | number)[]): boolean",
+      "parameters": [
+        {
+          "name": "obj",
+          "type": "unknown",
+          "optional": false
+        },
+        {
+          "name": "path",
+          "type": "string | readonly (string | number)[]",
+          "optional": false
+        }
+      ],
+      "returnType": "boolean",
+      "description": "Checks whether an own nested property exists at `path` on `obj`.\n\nReturns `false` for inherited prototype properties and dangerous keys\n(`__proto__`, `constructor`, `prototype`).",
+      "browserCompatible": true,
+      "status": "implemented"
+    },
+    {
+      "name": "isEmpty",
+      "kind": "function",
+      "module": "object",
+      "importPath": "@rexbiswas/devkit",
+      "subpathImport": "@rexbiswas/devkit/core",
+      "signature": "isEmpty(value: unknown): boolean",
+      "parameters": [
+        {
+          "name": "value",
+          "type": "unknown",
+          "optional": false
+        }
+      ],
+      "returnType": "boolean",
+      "description": "Checks whether a value is considered empty.\n\n- `null` and `undefined` -> `true`\n- `string` and `Array` -> `length === 0`\n- `Map` and `Set` -> `size === 0`\n- Plain objects -> `Object.keys(value).length === 0`\n- Numbers, booleans, functions, etc. -> `false`",
+      "browserCompatible": true,
+      "status": "implemented"
+    },
+    {
+      "name": "deepEqual",
+      "kind": "function",
+      "module": "object",
+      "importPath": "@rexbiswas/devkit",
+      "subpathImport": "@rexbiswas/devkit/core",
+      "signature": "deepEqual(a: unknown, b: unknown): boolean",
+      "parameters": [
+        {
+          "name": "a",
+          "type": "unknown",
+          "optional": false
+        },
+        {
+          "name": "b",
+          "type": "unknown",
+          "optional": false
+        }
+      ],
+      "returnType": "boolean",
+      "description": "Performs a deep structural equality check between two values.\n\nSupports primitives (using `Object.is` semantics, so `NaN` equals `NaN`),\n`Date`, `RegExp`, `Array`, `Map`, `Set`, plain objects, and circular references.",
+      "browserCompatible": true,
+      "status": "implemented"
+    },
+    {
+      "name": "flattenObject",
+      "kind": "function",
+      "module": "object",
+      "importPath": "@rexbiswas/devkit",
+      "subpathImport": "@rexbiswas/devkit/core",
+      "signature": "flattenObject(obj: Record<string, unknown>, delimiter?: string): Record<string, unknown>",
+      "parameters": [
+        {
+          "name": "obj",
+          "type": "Record<string, unknown>",
+          "optional": false
+        },
+        {
+          "name": "delimiter",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "returnType": "Record<string, unknown>",
+      "description": "Flattens nested plain objects into a single-level record using `delimiter` (default `\".\"`).\n\nArrays and non-plain objects (`Date`, `RegExp`, `null`) are treated as leaf values.\nDangerous keys (`__proto__`, `constructor`, `prototype`) are ignored.",
+      "browserCompatible": true,
+      "status": "implemented"
+    },
+    {
+      "name": "formatDate",
+      "kind": "function",
+      "module": "date",
+      "importPath": "@rexbiswas/devkit",
+      "subpathImport": "@rexbiswas/devkit/core",
+      "signature": "formatDate(input: DateInput, options?: FormatDateOptions): string",
+      "parameters": [
+        {
+          "name": "input",
+          "type": "DateInput",
+          "optional": false
+        },
+        {
+          "name": "options",
+          "type": "FormatDateOptions",
+          "optional": true
+        }
+      ],
+      "returnType": "string",
+      "description": "Formats a date using the native `Intl.DateTimeFormat` API.\n\nTimezone behavior: uses `options.timeZone` when provided; otherwise uses the runtime's\nlocal timezone. Pass `timeZone: 'UTC'` for deterministic cross-environment output.",
+      "browserCompatible": true,
+      "status": "implemented"
+    },
+    {
+      "name": "timeAgo",
+      "kind": "function",
+      "module": "date",
+      "importPath": "@rexbiswas/devkit",
+      "subpathImport": "@rexbiswas/devkit/core",
+      "signature": "timeAgo(input: DateInput, now?: DateInput, locale?: string): string",
+      "parameters": [
+        {
+          "name": "input",
+          "type": "DateInput",
+          "optional": false
+        },
+        {
+          "name": "now",
+          "type": "DateInput",
+          "optional": true
+        },
+        {
+          "name": "locale",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "returnType": "string",
+      "description": "Formats the relative elapsed time between `input` and `now` (default current time)\nusing `Intl.RelativeTimeFormat`.\n\nSupports both past (e.g. `\"5 minutes ago\"`) and future (e.g. `\"in 2 days\"`) dates.",
+      "browserCompatible": true,
+      "status": "implemented"
+    },
+    {
+      "name": "dateDifference",
+      "kind": "function",
+      "module": "date",
+      "importPath": "@rexbiswas/devkit",
+      "subpathImport": "@rexbiswas/devkit/core",
+      "signature": "dateDifference(from: DateInput, to: DateInput, unit?: DateDiffUnit): number",
+      "parameters": [
+        {
+          "name": "from",
+          "type": "DateInput",
+          "optional": false
+        },
+        {
+          "name": "to",
+          "type": "DateInput",
+          "optional": false
+        },
+        {
+          "name": "unit",
+          "type": "DateDiffUnit",
+          "optional": true
+        }
+      ],
+      "returnType": "number",
+      "description": "Computes the **elapsed-time-based** difference `(to - from)` in the specified `unit`\n(default `\"days\"`), truncated toward zero.\n\nReturns a positive number when `to` is after `from`, and negative when `to` is before `from`.\nBecause this is elapsed-time-based (1 day = 86,400,000 ms), DST transitions of 23h/25h\naffect exact 24-hour day boundaries accordingly.",
+      "browserCompatible": true,
+      "status": "implemented"
+    },
+    {
+      "name": "addDays",
+      "kind": "function",
+      "module": "date",
+      "importPath": "@rexbiswas/devkit",
+      "subpathImport": "@rexbiswas/devkit/core",
+      "signature": "addDays(input: DateInput, days: number, utc?: boolean): Date",
+      "parameters": [
+        {
+          "name": "input",
+          "type": "DateInput",
+          "optional": false
+        },
+        {
+          "name": "days",
+          "type": "number",
+          "optional": false
+        },
+        {
+          "name": "utc",
+          "type": "boolean",
+          "optional": true
+        }
+      ],
+      "returnType": "Date",
+      "description": "Returns a new `Date` with `days` calendar days added without mutating the input.\n\nUses calendar-day arithmetic (`setDate` in local time, or `setUTCDate` when `utc = true`)\nso daylight-saving transitions and leap years are handled accurately.",
+      "browserCompatible": true,
+      "status": "implemented"
+    },
+    {
+      "name": "subtractDays",
+      "kind": "function",
+      "module": "date",
+      "importPath": "@rexbiswas/devkit",
+      "subpathImport": "@rexbiswas/devkit/core",
+      "signature": "subtractDays(input: DateInput, days: number, utc?: boolean): Date",
+      "parameters": [
+        {
+          "name": "input",
+          "type": "DateInput",
+          "optional": false
+        },
+        {
+          "name": "days",
+          "type": "number",
+          "optional": false
+        },
+        {
+          "name": "utc",
+          "type": "boolean",
+          "optional": true
+        }
+      ],
+      "returnType": "Date",
+      "description": "Returns a new `Date` with `days` calendar days subtracted without mutating the input.\n\nUses calendar-day arithmetic (`utc = false` for local time, `utc = true` for UTC).",
+      "browserCompatible": true,
+      "status": "implemented"
+    },
+    {
+      "name": "isToday",
+      "kind": "function",
+      "module": "date",
+      "importPath": "@rexbiswas/devkit",
+      "subpathImport": "@rexbiswas/devkit/core",
+      "signature": "isToday(input: DateInput, now?: DateInput, utc?: boolean): boolean",
+      "parameters": [
+        {
+          "name": "input",
+          "type": "DateInput",
+          "optional": false
+        },
+        {
+          "name": "now",
+          "type": "DateInput",
+          "optional": true
+        },
+        {
+          "name": "utc",
+          "type": "boolean",
+          "optional": true
+        }
+      ],
+      "returnType": "boolean",
+      "description": "Returns `true` if `input` falls on the same calendar date as `now` (default current date).\n\nUses local calendar year/month/day by default, or UTC when `utc = true`.",
+      "browserCompatible": true,
+      "status": "implemented"
+    },
+    {
+      "name": "isWeekend",
+      "kind": "function",
+      "module": "date",
+      "importPath": "@rexbiswas/devkit",
+      "subpathImport": "@rexbiswas/devkit/core",
+      "signature": "isWeekend(input: DateInput, utc?: boolean): boolean",
+      "parameters": [
+        {
+          "name": "input",
+          "type": "DateInput",
+          "optional": false
+        },
+        {
+          "name": "utc",
+          "type": "boolean",
+          "optional": true
+        }
+      ],
+      "returnType": "boolean",
+      "description": "Returns `true` if `input` falls on a Saturday (6) or Sunday (0).\n\nEvaluates in local time by default, or UTC when `utc = true`.",
+      "browserCompatible": true,
+      "status": "implemented"
+    },
+    {
+      "name": "startOfDay",
+      "kind": "function",
+      "module": "date",
+      "importPath": "@rexbiswas/devkit",
+      "subpathImport": "@rexbiswas/devkit/core",
+      "signature": "startOfDay(input: DateInput, utc?: boolean): Date",
+      "parameters": [
+        {
+          "name": "input",
+          "type": "DateInput",
+          "optional": false
+        },
+        {
+          "name": "utc",
+          "type": "boolean",
+          "optional": true
+        }
+      ],
+      "returnType": "Date",
+      "description": "Returns a new `Date` representing the start of the day (`00:00:00.000`) for `input`.\n\nOperates in local time by default, or UTC when `utc = true`.",
+      "browserCompatible": true,
+      "status": "implemented"
+    },
+    {
+      "name": "endOfDay",
+      "kind": "function",
+      "module": "date",
+      "importPath": "@rexbiswas/devkit",
+      "subpathImport": "@rexbiswas/devkit/core",
+      "signature": "endOfDay(input: DateInput, utc?: boolean): Date",
+      "parameters": [
+        {
+          "name": "input",
+          "type": "DateInput",
+          "optional": false
+        },
+        {
+          "name": "utc",
+          "type": "boolean",
+          "optional": true
+        }
+      ],
+      "returnType": "Date",
+      "description": "Returns a new `Date` representing the end of the day (`23:59:59.999`) for `input`.\n\nOperates in local time by default, or UTC when `utc = true`.",
+      "browserCompatible": true,
+      "status": "implemented"
+    },
+    {
+      "name": "clamp",
+      "kind": "function",
+      "module": "number",
+      "importPath": "@rexbiswas/devkit",
+      "subpathImport": "@rexbiswas/devkit/core",
+      "signature": "clamp(value: number, min: number, max: number): number",
+      "parameters": [
+        {
+          "name": "value",
+          "type": "number",
+          "optional": false
+        },
+        {
+          "name": "min",
+          "type": "number",
+          "optional": false
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "optional": false
+        }
+      ],
+      "returnType": "number",
+      "description": "Clamps `value` to the inclusive range `[min, max]`.\n\nThrows `RangeError` if any argument is `NaN`/`Infinity` or if `min > max`.",
+      "browserCompatible": true,
+      "status": "implemented"
+    },
+    {
+      "name": "round",
+      "kind": "function",
+      "module": "number",
+      "importPath": "@rexbiswas/devkit",
+      "subpathImport": "@rexbiswas/devkit/core",
+      "signature": "round(value: number, precision?: number): number",
+      "parameters": [
+        {
+          "name": "value",
+          "type": "number",
+          "optional": false
+        },
+        {
+          "name": "precision",
+          "type": "number",
+          "optional": true
+        }
+      ],
+      "returnType": "number",
+      "description": "Rounds `value` half-up to the specified number of decimal places (`precision`, default `0`).\n\nUses decimal-exponent shifting to mitigate binary floating-point rounding artifacts\n(for example, `round(1.005, 2)` returns `1.01`).",
+      "browserCompatible": true,
+      "status": "implemented"
+    },
+    {
+      "name": "randomNumber",
+      "kind": "function",
+      "module": "number",
+      "importPath": "@rexbiswas/devkit",
+      "subpathImport": "@rexbiswas/devkit/core",
+      "signature": "randomNumber(min: number, max: number, integer?: boolean): number",
+      "parameters": [
+        {
+          "name": "min",
+          "type": "number",
+          "optional": false
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "optional": false
+        },
+        {
+          "name": "integer",
+          "type": "boolean",
+          "optional": true
+        }
+      ],
+      "returnType": "number",
+      "description": "Generates a pseudo-random number in `[min, max)` (or `[min, max]` inclusive when `integer = true`).\n\nNote: uses `Math.random()` and is NOT cryptographically secure. Use `core/id` utilities\nfor security-sensitive randomness.",
+      "browserCompatible": true,
+      "status": "implemented"
+    },
+    {
+      "name": "percentage",
+      "kind": "function",
+      "module": "number",
+      "importPath": "@rexbiswas/devkit",
+      "subpathImport": "@rexbiswas/devkit/core",
+      "signature": "percentage(part: number, total: number, precision?: number): number",
+      "parameters": [
+        {
+          "name": "part",
+          "type": "number",
+          "optional": false
+        },
+        {
+          "name": "total",
+          "type": "number",
+          "optional": false
+        },
+        {
+          "name": "precision",
+          "type": "number",
+          "optional": true
+        }
+      ],
+      "returnType": "number",
+      "description": "Calculates `(part / total) * 100`, rounded to `precision` decimal places (default `2`).\n\nThrows `RangeError` if inputs are non-finite or if `total === 0`.",
+      "browserCompatible": true,
+      "status": "implemented"
+    },
+    {
+      "name": "average",
+      "kind": "function",
+      "module": "number",
+      "importPath": "@rexbiswas/devkit",
+      "subpathImport": "@rexbiswas/devkit/core",
+      "signature": "average(numbers: readonly number[]): number",
+      "parameters": [
+        {
+          "name": "numbers",
+          "type": "readonly number[]",
+          "optional": false
+        }
+      ],
+      "returnType": "number",
+      "description": "Computes the arithmetic mean of a non-empty array of finite numbers.\n\nThrows `RangeError` if the array is empty or contains `NaN`/`Infinity`.",
+      "browserCompatible": true,
+      "status": "implemented"
+    },
+    {
+      "name": "sum",
+      "kind": "function",
+      "module": "number",
+      "importPath": "@rexbiswas/devkit",
+      "subpathImport": "@rexbiswas/devkit/core",
+      "signature": "sum(numbers: readonly number[]): number",
+      "parameters": [
+        {
+          "name": "numbers",
+          "type": "readonly number[]",
+          "optional": false
+        }
+      ],
+      "returnType": "number",
+      "description": "Computes the sum of an array of finite numbers. Returns `0` for an empty array.\n\nThrows `TypeError` if the input is not an array, or `RangeError` if any element is `NaN` or `Infinity`.",
+      "browserCompatible": true,
+      "status": "implemented"
+    },
+    {
+      "name": "min",
+      "kind": "function",
+      "module": "number",
+      "importPath": "@rexbiswas/devkit",
+      "subpathImport": "@rexbiswas/devkit/core",
+      "signature": "min(numbers: readonly number[]): number",
+      "parameters": [
+        {
+          "name": "numbers",
+          "type": "readonly number[]",
+          "optional": false
+        }
+      ],
+      "returnType": "number",
+      "description": "Returns the minimum value in a non-empty array of finite numbers.\n\nThrows `RangeError` if the array is empty or contains `NaN`/`Infinity`.",
+      "browserCompatible": true,
+      "status": "implemented"
+    },
+    {
+      "name": "max",
+      "kind": "function",
+      "module": "number",
+      "importPath": "@rexbiswas/devkit",
+      "subpathImport": "@rexbiswas/devkit/core",
+      "signature": "max(numbers: readonly number[]): number",
+      "parameters": [
+        {
+          "name": "numbers",
+          "type": "readonly number[]",
+          "optional": false
+        }
+      ],
+      "returnType": "number",
+      "description": "Returns the maximum value in a non-empty array of finite numbers.\n\nThrows `RangeError` if the array is empty or contains `NaN`/`Infinity`.",
+      "browserCompatible": true,
+      "status": "implemented"
+    },
+    {
+      "name": "formatNumber",
+      "kind": "function",
+      "module": "number",
+      "importPath": "@rexbiswas/devkit",
+      "subpathImport": "@rexbiswas/devkit/core",
+      "signature": "formatNumber(value: number, options?: FormatNumberOptions): string",
+      "parameters": [
+        {
+          "name": "value",
+          "type": "number",
+          "optional": false
+        },
+        {
+          "name": "options",
+          "type": "FormatNumberOptions",
+          "optional": true
+        }
+      ],
+      "returnType": "string",
+      "description": "Formats a finite number using `Intl.NumberFormat` (default locale `\"en-US\"`).",
+      "browserCompatible": true,
+      "status": "implemented"
+    },
+    {
+      "name": "formatCurrency",
+      "kind": "function",
+      "module": "number",
+      "importPath": "@rexbiswas/devkit",
+      "subpathImport": "@rexbiswas/devkit/core",
+      "signature": "formatCurrency(value: number, currency: string, options?: FormatCurrencyOptions): string",
+      "parameters": [
+        {
+          "name": "value",
+          "type": "number",
+          "optional": false
+        },
+        {
+          "name": "currency",
+          "type": "string",
+          "optional": false
+        },
+        {
+          "name": "options",
+          "type": "FormatCurrencyOptions",
+          "optional": true
+        }
+      ],
+      "returnType": "string",
+      "description": "Formats a finite number as a currency string using `Intl.NumberFormat`.",
+      "browserCompatible": true,
+      "status": "implemented"
+    },
+    {
+      "name": "sleep",
+      "kind": "function",
+      "module": "async",
+      "importPath": "@rexbiswas/devkit",
+      "subpathImport": "@rexbiswas/devkit/core",
+      "signature": "sleep(ms: number, signal?: AbortSignal): Promise<void>",
+      "parameters": [
+        {
+          "name": "ms",
+          "type": "number",
+          "optional": false
+        },
+        {
+          "name": "signal",
+          "type": "AbortSignal | undefined",
+          "optional": true
+        }
+      ],
+      "returnType": "Promise<void>",
+      "description": "Resolves after `ms` milliseconds, or rejects with an `AbortError` if `signal` is aborted.\n\nCleans up the underlying timer and abort event listener on settlement to prevent leaks.",
+      "browserCompatible": true,
+      "status": "implemented"
+    },
+    {
+      "name": "debounce",
+      "kind": "function",
+      "module": "async",
+      "importPath": "@rexbiswas/devkit",
+      "subpathImport": "@rexbiswas/devkit/core",
+      "signature": "debounce<T extends (...args: never[]) => unknown>(fn: T, delayMs: number, options?: DebounceOptions): DebouncedFunction<T>",
+      "parameters": [
+        {
+          "name": "fn",
+          "type": "T",
+          "optional": false
+        },
+        {
+          "name": "delayMs",
+          "type": "number",
+          "optional": false
+        },
+        {
+          "name": "options",
+          "type": "DebounceOptions",
+          "optional": true
+        }
+      ],
+      "returnType": "DebouncedFunction<T>",
+      "description": "Creates a debounced version of `fn` that delays invocation until `delayMs` milliseconds\nhave elapsed since the last call.\n\nLeading/trailing behavior:\n- Default (`leading: false, trailing: true`): invokes once after calls stop for `delayMs`.\n- `leading: true, trailing: false`: invokes immediately on the first call, ignoring subsequent calls until `delayMs` of inactivity.\n- `leading: true, trailing: true`: invokes immediately on the first call and again after `delayMs` if called during the wait window.",
+      "browserCompatible": true,
+      "status": "implemented"
+    },
+    {
+      "name": "throttle",
+      "kind": "function",
+      "module": "async",
+      "importPath": "@rexbiswas/devkit",
+      "subpathImport": "@rexbiswas/devkit/core",
+      "signature": "throttle<T extends (...args: never[]) => unknown>(fn: T, intervalMs: number, options?: ThrottleOptions): ThrottledFunction<T>",
+      "parameters": [
+        {
+          "name": "fn",
+          "type": "T",
+          "optional": false
+        },
+        {
+          "name": "intervalMs",
+          "type": "number",
+          "optional": false
+        },
+        {
+          "name": "options",
+          "type": "ThrottleOptions",
+          "optional": true
+        }
+      ],
+      "returnType": "ThrottledFunction<T>",
+      "description": "Creates a throttled version of `fn` that invokes at most once per `intervalMs` milliseconds.\n\nLeading/trailing behavior:\n- Default (`leading: true, trailing: true`): invokes immediately on the first call and once at the end of the interval if called again during cooldown.\n- `leading: false, trailing: true`: waits until the end of the interval before invoking with the latest arguments.\n- `leading: true, trailing: false`: invokes immediately and drops calls during cooldown.",
+      "browserCompatible": true,
+      "status": "implemented"
+    },
+    {
+      "name": "retry",
+      "kind": "function",
+      "module": "async",
+      "importPath": "@rexbiswas/devkit",
+      "subpathImport": "@rexbiswas/devkit/core",
+      "signature": "retry<T>(fn: (attempt: number) => Promise<T> | T, options?: RetryOptions): Promise<T>",
+      "parameters": [
+        {
+          "name": "fn",
+          "type": "(attempt: number) => Promise<T> | T",
+          "optional": false
+        },
+        {
+          "name": "options",
+          "type": "RetryOptions",
+          "optional": true
+        }
+      ],
+      "returnType": "Promise<T>",
+      "description": "Executes an async (or sync) operation with exponential backoff retries.\n\nNon-retryable errors (such as `AbortError`, `TypeError`, `RangeError`, `SyntaxError`,\n`ReferenceError`, or errors with `retryable: false`) are never retried unless\n`options.shouldRetry` explicitly returns `true`.",
+      "browserCompatible": true,
+      "status": "implemented"
+    },
+    {
+      "name": "timeout",
+      "kind": "function",
+      "module": "async",
+      "importPath": "@rexbiswas/devkit",
+      "subpathImport": "@rexbiswas/devkit/core",
+      "signature": "timeout(ms: number, message?: string, signal?: AbortSignal): Promise<never>",
+      "parameters": [
+        {
+          "name": "ms",
+          "type": "number",
+          "optional": false
+        },
+        {
+          "name": "message",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "signal",
+          "type": "AbortSignal | undefined",
+          "optional": true
+        }
+      ],
+      "returnType": "Promise<never>",
+      "description": "Returns a promise that rejects with a `TimeoutError` after `ms` milliseconds.\n\nIf an `AbortSignal` is provided and aborts before `ms`, the timer is cleared\nand the returned promise rejects with an `AbortError`.",
+      "browserCompatible": true,
+      "status": "implemented"
+    },
+    {
+      "name": "TimeoutError",
+      "kind": "class",
+      "module": "async",
+      "importPath": "@rexbiswas/devkit",
+      "subpathImport": "@rexbiswas/devkit/core",
+      "signature": "class TimeoutError",
+      "parameters": [],
+      "returnType": "TimeoutError",
+      "description": "Error thrown when an asynchronous operation exceeds its configured timeout.",
+      "browserCompatible": true,
+      "status": "implemented"
+    },
+    {
+      "name": "promiseAllSettled",
+      "kind": "function",
+      "module": "async",
+      "importPath": "@rexbiswas/devkit",
+      "subpathImport": "@rexbiswas/devkit/core",
+      "signature": "promiseAllSettled<T extends readonly unknown[]>(tasks: T): Promise<{ -readonly [P in keyof T]: PromiseSettledResult<Awaited<T[P]>>; }>",
+      "parameters": [
+        {
+          "name": "tasks",
+          "type": "T",
+          "optional": false
+        }
+      ],
+      "returnType": "Promise<{ -readonly [P in keyof T]: PromiseSettledResult<Awaited<T[P]>>; }>",
+      "description": "Resolves all promises or task functions in `tasks` and returns their settled results\nwith preserved tuple/element types.",
+      "browserCompatible": true,
+      "status": "implemented"
+    },
+    {
+      "name": "withTimeout",
+      "kind": "function",
+      "module": "async",
+      "importPath": "@rexbiswas/devkit",
+      "subpathImport": "@rexbiswas/devkit/core",
+      "signature": "withTimeout<T>(task: Promise<T> | (() => Promise<T>), ms: number, options?: WithTimeoutOptions): Promise<T>",
+      "parameters": [
+        {
+          "name": "task",
+          "type": "Promise<T> | (() => Promise<T>)",
+          "optional": false
+        },
+        {
+          "name": "ms",
+          "type": "number",
+          "optional": false
+        },
+        {
+          "name": "options",
+          "type": "WithTimeoutOptions",
+          "optional": true
+        }
+      ],
+      "returnType": "Promise<T>",
+      "description": "Races `task` (a Promise or factory function returning a Promise) against a timeout of `ms` ms.\n\nCleans up the internal timer immediately when `task` settles so no dangling timers leak.",
+      "browserCompatible": true,
+      "status": "implemented"
+    },
+    {
+      "name": "createQueue",
+      "kind": "function",
+      "module": "async",
+      "importPath": "@rexbiswas/devkit",
+      "subpathImport": "@rexbiswas/devkit/core",
+      "signature": "createQueue(options?: QueueOptions): TaskQueue",
+      "parameters": [
+        {
+          "name": "options",
+          "type": "QueueOptions",
+          "optional": true
+        }
+      ],
+      "returnType": "TaskQueue",
+      "description": "Creates a concurrency-limited async task queue.\n\nTasks are executed in FIFO order up to `concurrency` concurrent executions.\nRejected tasks do not stall subsequent queued tasks.",
+      "browserCompatible": true,
+      "status": "implemented"
+    },
+    {
+      "name": "generateId",
+      "kind": "function",
+      "module": "id",
+      "importPath": "@rexbiswas/devkit",
+      "subpathImport": "@rexbiswas/devkit/core",
+      "signature": "generateId(length?: number, alphabet?: string): string",
+      "parameters": [
+        {
+          "name": "length",
+          "type": "number",
+          "optional": true
+        },
+        {
+          "name": "alphabet",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "returnType": "string",
+      "description": "Generates a cryptographically random identifier using rejection sampling to avoid modulo bias.\n\nCollision note: custom-length identifiers are probabilistic and NOT guaranteed to be\nuniversally collision-free. Collision probability increases rapidly for short lengths\n(birthday paradox); use `generateUUID()` or >= 21-character NanoIDs for low collision risk.",
+      "browserCompatible": true,
+      "status": "implemented"
+    },
+    {
+      "name": "generateUUID",
+      "kind": "function",
+      "module": "id",
+      "importPath": "@rexbiswas/devkit",
+      "subpathImport": "@rexbiswas/devkit/core",
+      "signature": "generateUUID(): string",
+      "parameters": [],
+      "returnType": "string",
+      "description": "Generates an RFC 4122 version 4 UUID using cryptographically secure randomness.\n\nUses `globalThis.crypto.randomUUID()` when available, falling back to\n`globalThis.crypto.getRandomValues()` with standard v4 version/variant bits.",
+      "browserCompatible": true,
+      "status": "implemented"
+    },
+    {
+      "name": "generateNanoId",
+      "kind": "function",
+      "module": "id",
+      "importPath": "@rexbiswas/devkit",
+      "subpathImport": "@rexbiswas/devkit/core",
+      "signature": "generateNanoId(size?: number, alphabet?: string): string",
+      "parameters": [
+        {
+          "name": "size",
+          "type": "number",
+          "optional": true
+        },
+        {
+          "name": "alphabet",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "returnType": "string",
+      "description": "Generates a URL-safe NanoID-compatible identifier (default length `21`).\n\nUses cryptographically secure randomness without modulo bias.\n\nCollision note: while 21-character NanoIDs have ~126 bits of entropy, shorter\ncustom sizes significantly increase collision probability.",
+      "browserCompatible": true,
+      "status": "implemented"
+    },
+    {
+      "name": "generateShortId",
+      "kind": "function",
+      "module": "id",
+      "importPath": "@rexbiswas/devkit",
+      "subpathImport": "@rexbiswas/devkit/core",
+      "signature": "generateShortId(length?: number, alphabet?: string): string",
+      "parameters": [
+        {
+          "name": "length",
+          "type": "number",
+          "optional": true
+        },
+        {
+          "name": "alphabet",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "returnType": "string",
+      "description": "Generates a compact, human-readable short identifier (default length `8`)\nusing an unambiguous Base58-style alphanumeric alphabet (omitting `0`, `O`, `I`, `l`, `1`).\n\nCollision warning: short identifiers have limited entropy and are NOT collision-free.\nOnly use short IDs where collisions are acceptable or checked against storage.",
+      "browserCompatible": true,
+      "status": "implemented"
+    }
+  ],
+  "types": [
+    {
+      "name": "Falsy",
+      "kind": "type",
+      "module": "array",
+      "importPath": "@rexbiswas/devkit/core",
+      "description": null
+    },
+    {
+      "name": "SortOrder",
+      "kind": "type",
+      "module": "array",
+      "importPath": "@rexbiswas/devkit/core",
+      "description": null
+    },
+    {
+      "name": "SortKey",
+      "kind": "type",
+      "module": "array",
+      "importPath": "@rexbiswas/devkit/core",
+      "description": null
+    },
+    {
+      "name": "DateInput",
+      "kind": "type",
+      "module": "date",
+      "importPath": "@rexbiswas/devkit/core",
+      "description": null
+    },
+    {
+      "name": "FormatDateOptions",
+      "kind": "interface",
+      "module": "date",
+      "importPath": "@rexbiswas/devkit/core",
+      "description": null
+    },
+    {
+      "name": "DateDiffUnit",
+      "kind": "type",
+      "module": "date",
+      "importPath": "@rexbiswas/devkit/core",
+      "description": null
+    },
+    {
+      "name": "FormatNumberOptions",
+      "kind": "interface",
+      "module": "number",
+      "importPath": "@rexbiswas/devkit/core",
+      "description": null
+    },
+    {
+      "name": "FormatCurrencyOptions",
+      "kind": "interface",
+      "module": "number",
+      "importPath": "@rexbiswas/devkit/core",
+      "description": null
+    },
+    {
+      "name": "DebounceOptions",
+      "kind": "interface",
+      "module": "async",
+      "importPath": "@rexbiswas/devkit/core",
+      "description": null
+    },
+    {
+      "name": "DebouncedFunction",
+      "kind": "interface",
+      "module": "async",
+      "importPath": "@rexbiswas/devkit/core",
+      "description": null
+    },
+    {
+      "name": "ThrottleOptions",
+      "kind": "interface",
+      "module": "async",
+      "importPath": "@rexbiswas/devkit/core",
+      "description": null
+    },
+    {
+      "name": "ThrottledFunction",
+      "kind": "interface",
+      "module": "async",
+      "importPath": "@rexbiswas/devkit/core",
+      "description": null
+    },
+    {
+      "name": "RetryOptions",
+      "kind": "interface",
+      "module": "async",
+      "importPath": "@rexbiswas/devkit/core",
+      "description": null
+    },
+    {
+      "name": "WithTimeoutOptions",
+      "kind": "interface",
+      "module": "async",
+      "importPath": "@rexbiswas/devkit/core",
+      "description": null
+    },
+    {
+      "name": "QueueOptions",
+      "kind": "interface",
+      "module": "async",
+      "importPath": "@rexbiswas/devkit/core",
+      "description": null
+    },
+    {
+      "name": "QueueAddOptions",
+      "kind": "interface",
+      "module": "async",
+      "importPath": "@rexbiswas/devkit/core",
+      "description": null
+    },
+    {
+      "name": "TaskQueue",
+      "kind": "interface",
+      "module": "async",
+      "importPath": "@rexbiswas/devkit/core",
+      "description": null
+    }
+  ]
+}
