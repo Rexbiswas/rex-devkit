@@ -153,12 +153,7 @@
           "subpathImport": "@rexbiswas/devkit/core",
           "status": "implemented",
           "functionCount": 4,
-          "functions": [
-            "generateId",
-            "generateUUID",
-            "generateNanoId",
-            "generateShortId"
-          ]
+          "functions": ["generateId", "generateUUID", "generateNanoId", "generateShortId"]
         }
       ]
     },
@@ -192,9 +187,26 @@
     },
     {
       "id": "security",
-      "name": "Security",
-      "status": "planned",
-      "importPath": null,
+      "name": "Security Utilities",
+      "status": "implemented",
+      "importPath": "@rexbiswas/devkit/security",
+      "functionCount": 14,
+      "functions": [
+        "normalizeInput",
+        "sanitizeHTMLText",
+        "sanitizeString",
+        "stripHTMLTags",
+        "constantTimeCompare",
+        "safeCompare",
+        "secureRandomBytes",
+        "secureRandomInt",
+        "secureRandomString",
+        "secureRandomUUID",
+        "decodeBase64",
+        "decodeBase64URL",
+        "encodeBase64",
+        "encodeBase64URL"
+      ],
       "submodules": []
     },
     {
@@ -213,9 +225,51 @@
     },
     {
       "id": "validation",
-      "name": "Validation",
-      "status": "planned",
-      "importPath": null,
+      "name": "Validation Utilities",
+      "status": "implemented",
+      "importPath": "@rexbiswas/devkit/validation",
+      "functionCount": 39,
+      "functions": [
+        "isValidEmail",
+        "validateEmail",
+        "isValidURL",
+        "validateURL",
+        "isValidJSON",
+        "isValidString",
+        "isValidUUID",
+        "validateAlphanumeric",
+        "validateMaxLength",
+        "validateMinLength",
+        "validatePattern",
+        "validatePhone",
+        "validateRequired",
+        "isValidBoolean",
+        "isValidDate",
+        "isValidInteger",
+        "isValidNumber",
+        "validateFinite",
+        "validateInteger",
+        "validateMax",
+        "validateMin",
+        "validateNegative",
+        "validatePositive",
+        "validateRange",
+        "isValidArray",
+        "isValidObject",
+        "validateObject",
+        "validateObjectShape",
+        "validateOptionalKeys",
+        "validateRequiredKeys",
+        "arraySchema",
+        "booleanSchema",
+        "createSchema",
+        "numberSchema",
+        "objectSchema",
+        "optional",
+        "required",
+        "stringSchema",
+        "validateSchema"
+      ],
       "submodules": []
     }
   ],
@@ -344,12 +398,7 @@
       "subpathImport": "@rexbiswas/devkit/core",
       "status": "implemented",
       "functionCount": 4,
-      "functions": [
-        "generateId",
-        "generateUUID",
-        "generateNanoId",
-        "generateShortId"
-      ]
+      "functions": ["generateId", "generateUUID", "generateNanoId", "generateShortId"]
     }
   ]
 }

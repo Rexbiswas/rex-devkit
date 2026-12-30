@@ -25,6 +25,12 @@
     "*": {
       "core": [
         "./dist/core/index.d.ts"
+      ],
+      "security": [
+        "./dist/security/index.d.ts"
+      ],
+      "validation": [
+        "./dist/validation/index.d.ts"
       ]
     }
   },
@@ -48,11 +54,33 @@
         "types": "./dist/core/index.d.cts",
         "default": "./dist/core/index.cjs"
       }
+    },
+    "./security": {
+      "import": {
+        "types": "./dist/security/index.d.ts",
+        "default": "./dist/security/index.js"
+      },
+      "require": {
+        "types": "./dist/security/index.d.cts",
+        "default": "./dist/security/index.cjs"
+      }
+    },
+    "./validation": {
+      "import": {
+        "types": "./dist/validation/index.d.ts",
+        "default": "./dist/validation/index.js"
+      },
+      "require": {
+        "types": "./dist/validation/index.d.cts",
+        "default": "./dist/validation/index.cjs"
+      }
     }
   },
   "files": [
     "dist",
     "core",
+    "security",
+    "validation",
     "README.md",
     "LICENSE",
     "CHANGELOG.md"

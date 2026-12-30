@@ -1,0 +1,5 @@
+{
+  "main": "../dist/validation/index.cjs",
+  "module": "../dist/validation/index.js",
+  "types": "../dist/validation/index.d.ts"
+}

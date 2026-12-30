@@ -9,7 +9,9 @@
   "nodeEngine": ">=20.0.0",
   "exports": [
     ".",
-    "./core"
+    "./core",
+    "./security",
+    "./validation"
   ],
   "githubUrl": "https://github.com/Rexbiswas/rex-devkit",
   "npmUrl": "https://www.npmjs.com/package/@rexbiswas/devkit",

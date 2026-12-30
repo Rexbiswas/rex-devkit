@@ -1,7 +1,7 @@
 {
   "_generated": true,
   "version": "0.2.2",
-  "functionCount": 61,
+  "functionCount": 114,
   "entries": [
     {
       "name": "PACKAGE_NAME",
@@ -1507,6 +1507,1237 @@
       "description": "Generates a compact, human-readable short identifier (default length `8`)\nusing an unambiguous Base58-style alphanumeric alphabet (omitting `0`, `O`, `I`, `l`, `1`).\n\nCollision warning: short identifiers have limited entropy and are NOT collision-free.\nOnly use short IDs where collisions are acceptable or checked against storage.",
       "browserCompatible": true,
       "status": "implemented"
+    },
+    {
+      "name": "SECURITY_MODULE_NAME",
+      "kind": "constant",
+      "module": "security",
+      "importPath": "@rexbiswas/devkit",
+      "subpathImport": "@rexbiswas/devkit/security",
+      "signature": "const SECURITY_MODULE_NAME: \"@rexbiswas/devkit/security\"",
+      "parameters": [],
+      "returnType": "\"@rexbiswas/devkit/security\"",
+      "description": "Identifier for the Rex DevKit security module.",
+      "browserCompatible": true,
+      "status": "implemented"
+    },
+    {
+      "name": "normalizeInput",
+      "kind": "function",
+      "module": "security",
+      "importPath": "@rexbiswas/devkit",
+      "subpathImport": "@rexbiswas/devkit/security",
+      "signature": "normalizeInput(input: string, options?: NormalizeInputOptions): string",
+      "parameters": [
+        {
+          "name": "input",
+          "type": "string",
+          "optional": false
+        },
+        {
+          "name": "options",
+          "type": "NormalizeInputOptions",
+          "optional": true
+        }
+      ],
+      "returnType": "string",
+      "description": "Normalizes a string with predictable trimming, Unicode normalization (default `'NFC'`),\noptional whitespace collapsing, and optional lowercasing.\n\nDoes not perform HTML escaping or XSS sanitization.",
+      "browserCompatible": true,
+      "status": "implemented"
+    },
+    {
+      "name": "sanitizeHTMLText",
+      "kind": "function",
+      "module": "security",
+      "importPath": "@rexbiswas/devkit",
+      "subpathImport": "@rexbiswas/devkit/security",
+      "signature": "sanitizeHTMLText(input: string): string",
+      "parameters": [
+        {
+          "name": "input",
+          "type": "string",
+          "optional": false
+        }
+      ],
+      "returnType": "string",
+      "description": "Sanitizes untrusted text for safe plain-text interpolation inside HTML elements or quoted\nattributes by stripping control characters, normalizing Unicode, and escaping HTML entities\n(`&`, `<`, `>`, `\"`, `'`).\n\nSecurity note: HTML entity escaping is NOT complete XSS protection for unsafe contexts such\nas `javascript:` URLs, unquoted attributes, inline `<script>` blocks, or CSS.",
+      "browserCompatible": true,
+      "status": "implemented"
+    },
+    {
+      "name": "sanitizeString",
+      "kind": "function",
+      "module": "security",
+      "importPath": "@rexbiswas/devkit",
+      "subpathImport": "@rexbiswas/devkit/security",
+      "signature": "sanitizeString(input: string, options?: SanitizeStringOptions): string",
+      "parameters": [
+        {
+          "name": "input",
+          "type": "string",
+          "optional": false
+        },
+        {
+          "name": "options",
+          "type": "SanitizeStringOptions",
+          "optional": true
+        }
+      ],
+      "returnType": "string",
+      "description": "Sanitizes a plain text string by stripping dangerous control characters (null bytes, C0/DEL\ncontrols while preserving `\\t`, `\\n`, `\\r`), normalizing Unicode, trimming, and optionally\ntruncating by Unicode code points.\n\nThis helper normalizes plain text; it does NOT escape HTML or prevent XSS in HTML contexts.",
+      "browserCompatible": true,
+      "status": "implemented"
+    },
+    {
+      "name": "stripHTMLTags",
+      "kind": "function",
+      "module": "security",
+      "importPath": "@rexbiswas/devkit",
+      "subpathImport": "@rexbiswas/devkit/security",
+      "signature": "stripHTMLTags(input: string): string",
+      "parameters": [
+        {
+          "name": "input",
+          "type": "string",
+          "optional": false
+        }
+      ],
+      "returnType": "string",
+      "description": "Strips HTML/XML-like tags (`<...>`) from a string using a linear-time parser (ReDoS-safe).\n\nSecurity note: Tag stripping is intended for plain-text extraction (e.g., previews or search\nindexing) and is NOT a complete XSS sanitizer for untrusted HTML rendered into a DOM.",
+      "browserCompatible": true,
+      "status": "implemented"
+    },
+    {
+      "name": "constantTimeCompare",
+      "kind": "function",
+      "module": "security",
+      "importPath": "@rexbiswas/devkit",
+      "subpathImport": "@rexbiswas/devkit/security",
+      "signature": "constantTimeCompare(a: string | Uint8Array, b: string | Uint8Array): boolean",
+      "parameters": [
+        {
+          "name": "a",
+          "type": "string | Uint8Array<ArrayBufferLike>",
+          "optional": false
+        },
+        {
+          "name": "b",
+          "type": "string | Uint8Array<ArrayBufferLike>",
+          "optional": false
+        }
+      ],
+      "returnType": "boolean",
+      "description": "Alias for `safeCompare()`. Performs a fixed-iteration comparison of two strings or byte arrays.\n\nTiming limitation: JavaScript runtimes cannot guarantee true hardware constant-time execution.",
+      "browserCompatible": true,
+      "status": "implemented"
+    },
+    {
+      "name": "safeCompare",
+      "kind": "function",
+      "module": "security",
+      "importPath": "@rexbiswas/devkit",
+      "subpathImport": "@rexbiswas/devkit/security",
+      "signature": "safeCompare(a: string | Uint8Array, b: string | Uint8Array): boolean",
+      "parameters": [
+        {
+          "name": "a",
+          "type": "string | Uint8Array<ArrayBufferLike>",
+          "optional": false
+        },
+        {
+          "name": "b",
+          "type": "string | Uint8Array<ArrayBufferLike>",
+          "optional": false
+        }
+      ],
+      "returnType": "boolean",
+      "description": "Compares two strings or byte arrays in fixed-iteration time across `max(a.length, b.length)`\nwithout early-returning on mismatches.\n\nTiming limitation: JavaScript runtimes (JIT compilation, garbage collection, UTF-8 encoding)\ncannot guarantee strict hardware-level constant-time execution. Do not use this as a sole\nsubstitute for proper server-side authentication protocols or `node:crypto.timingSafeEqual`.",
+      "browserCompatible": true,
+      "status": "implemented"
+    },
+    {
+      "name": "secureRandomBytes",
+      "kind": "function",
+      "module": "security",
+      "importPath": "@rexbiswas/devkit",
+      "subpathImport": "@rexbiswas/devkit/security",
+      "signature": "secureRandomBytes(length: number): Uint8Array",
+      "parameters": [
+        {
+          "name": "length",
+          "type": "number",
+          "optional": false
+        }
+      ],
+      "returnType": "Uint8Array<ArrayBufferLike>",
+      "description": "Generates `length` cryptographically secure random bytes using `globalThis.crypto.getRandomValues()`.\n\nNever falls back to `Math.random()`. Throws if the Web Crypto API is unavailable.",
+      "browserCompatible": true,
+      "status": "implemented"
+    },
+    {
+      "name": "secureRandomInt",
+      "kind": "function",
+      "module": "security",
+      "importPath": "@rexbiswas/devkit",
+      "subpathImport": "@rexbiswas/devkit/security",
+      "signature": "secureRandomInt(min: number, max: number): number",
+      "parameters": [
+        {
+          "name": "min",
+          "type": "number",
+          "optional": false
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "optional": false
+        }
+      ],
+      "returnType": "number",
+      "description": "Generates a cryptographically secure integer in the inclusive range `[min, max]`\nusing unbiased rejection sampling over 32-bit unsigned random integers.\n\nSupports ranges up to `0xFFFFFFFF` (`2^32 - 1`). Never falls back to `Math.random()`.",
+      "browserCompatible": true,
+      "status": "implemented"
+    },
+    {
+      "name": "secureRandomString",
+      "kind": "function",
+      "module": "security",
+      "importPath": "@rexbiswas/devkit",
+      "subpathImport": "@rexbiswas/devkit/security",
+      "signature": "secureRandomString(length?: number, alphabet?: string): string",
+      "parameters": [
+        {
+          "name": "length",
+          "type": "number",
+          "optional": true
+        },
+        {
+          "name": "alphabet",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "returnType": "string",
+      "description": "Generates a cryptographically secure random string of `length` characters (default `32`)\nfrom `alphabet` using rejection sampling to eliminate modulo bias.",
+      "browserCompatible": true,
+      "status": "implemented"
+    },
+    {
+      "name": "secureRandomUUID",
+      "kind": "function",
+      "module": "security",
+      "importPath": "@rexbiswas/devkit",
+      "subpathImport": "@rexbiswas/devkit/security",
+      "signature": "secureRandomUUID(): string",
+      "parameters": [],
+      "returnType": "string",
+      "description": "Generates a cryptographically secure RFC 4122 version 4 UUID using `crypto.randomUUID()`\n(with `crypto.getRandomValues()` fallback). Never falls back to `Math.random()`.",
+      "browserCompatible": true,
+      "status": "implemented"
+    },
+    {
+      "name": "decodeBase64",
+      "kind": "function",
+      "module": "security",
+      "importPath": "@rexbiswas/devkit",
+      "subpathImport": "@rexbiswas/devkit/security",
+      "signature": "decodeBase64(encoded: string): string",
+      "parameters": [
+        {
+          "name": "encoded",
+          "type": "string",
+          "optional": false
+        }
+      ],
+      "returnType": "string",
+      "description": "Decodes a standard Base64 string into a UTF-8 string.\n\nThrows on malformed Base64 or invalid UTF-8 byte sequences. Base64 is NOT encryption.",
+      "browserCompatible": true,
+      "status": "implemented"
+    },
+    {
+      "name": "decodeBase64URL",
+      "kind": "function",
+      "module": "security",
+      "importPath": "@rexbiswas/devkit",
+      "subpathImport": "@rexbiswas/devkit/security",
+      "signature": "decodeBase64URL(encoded: string): string",
+      "parameters": [
+        {
+          "name": "encoded",
+          "type": "string",
+          "optional": false
+        }
+      ],
+      "returnType": "string",
+      "description": "Decodes an unpadded or padded Base64URL string into a UTF-8 string.\n\nThrows on malformed Base64URL or invalid UTF-8 byte sequences. Base64URL is NOT encryption.",
+      "browserCompatible": true,
+      "status": "implemented"
+    },
+    {
+      "name": "encodeBase64",
+      "kind": "function",
+      "module": "security",
+      "importPath": "@rexbiswas/devkit",
+      "subpathImport": "@rexbiswas/devkit/security",
+      "signature": "encodeBase64(input: string | Uint8Array): string",
+      "parameters": [
+        {
+          "name": "input",
+          "type": "string | Uint8Array<ArrayBufferLike>",
+          "optional": false
+        }
+      ],
+      "returnType": "string",
+      "description": "Encodes a UTF-8 string or `Uint8Array` into standard Base64.\n\nSecurity note: Base64 is an encoding format, NOT encryption. It provides zero confidentiality.",
+      "browserCompatible": true,
+      "status": "implemented"
+    },
+    {
+      "name": "encodeBase64URL",
+      "kind": "function",
+      "module": "security",
+      "importPath": "@rexbiswas/devkit",
+      "subpathImport": "@rexbiswas/devkit/security",
+      "signature": "encodeBase64URL(input: string | Uint8Array): string",
+      "parameters": [
+        {
+          "name": "input",
+          "type": "string | Uint8Array<ArrayBufferLike>",
+          "optional": false
+        }
+      ],
+      "returnType": "string",
+      "description": "Encodes a UTF-8 string or `Uint8Array` into URL-safe Base64URL (RFC 4648 §5, unpadded).\n\nSecurity note: Base64URL is an encoding format, NOT encryption.",
+      "browserCompatible": true,
+      "status": "implemented"
+    },
+    {
+      "name": "VALIDATION_MODULE_NAME",
+      "kind": "constant",
+      "module": "validation",
+      "importPath": "@rexbiswas/devkit",
+      "subpathImport": "@rexbiswas/devkit/validation",
+      "signature": "const VALIDATION_MODULE_NAME: \"@rexbiswas/devkit/validation\"",
+      "parameters": [],
+      "returnType": "\"@rexbiswas/devkit/validation\"",
+      "description": "Identifier for the Rex DevKit validation module.",
+      "browserCompatible": true,
+      "status": "implemented"
+    },
+    {
+      "name": "isValidEmail",
+      "kind": "function",
+      "module": "validation",
+      "importPath": "@rexbiswas/devkit",
+      "subpathImport": "@rexbiswas/devkit/validation",
+      "signature": "isValidEmail(value: unknown): value is string",
+      "parameters": [
+        {
+          "name": "value",
+          "type": "unknown",
+          "optional": false
+        }
+      ],
+      "returnType": "boolean",
+      "description": "Validates whether `value` is a syntactically plausible email address.\n\nUses structural checks (length limits, single `@`, valid local/domain parts) rather than\nan over-restrictive ASCII-only regex, while rejecting whitespace and malformed domains.",
+      "browserCompatible": true,
+      "status": "implemented"
+    },
+    {
+      "name": "validateEmail",
+      "kind": "function",
+      "module": "validation",
+      "importPath": "@rexbiswas/devkit",
+      "subpathImport": "@rexbiswas/devkit/validation",
+      "signature": "validateEmail(value: unknown, options?: FieldValidationOptions): ValidationResult<string>",
+      "parameters": [
+        {
+          "name": "value",
+          "type": "unknown",
+          "optional": false
+        },
+        {
+          "name": "options",
+          "type": "FieldValidationOptions",
+          "optional": true
+        }
+      ],
+      "returnType": "ValidationResult<string>",
+      "description": "Validates an email address and returns a structured `ValidationResult<string>`.",
+      "browserCompatible": true,
+      "status": "implemented"
+    },
+    {
+      "name": "isValidURL",
+      "kind": "function",
+      "module": "validation",
+      "importPath": "@rexbiswas/devkit",
+      "subpathImport": "@rexbiswas/devkit/validation",
+      "signature": "isValidURL(value: unknown, options?: { protocols?: readonly string[]; }): value is string",
+      "parameters": [
+        {
+          "name": "value",
+          "type": "unknown",
+          "optional": false
+        },
+        {
+          "name": "options",
+          "type": "{ protocols?: readonly string[]; }",
+          "optional": true
+        }
+      ],
+      "returnType": "boolean",
+      "description": "Checks whether `value` is a valid URL using the standard WHATWG `URL` parser.\n\nBy default only `http:` and `https:` protocols are accepted to avoid unsafe schemes\nsuch as `javascript:` or `data:`. Pass `options.protocols` to customize allowed schemes.",
+      "browserCompatible": true,
+      "status": "implemented"
+    },
+    {
+      "name": "validateURL",
+      "kind": "function",
+      "module": "validation",
+      "importPath": "@rexbiswas/devkit",
+      "subpathImport": "@rexbiswas/devkit/validation",
+      "signature": "validateURL(value: unknown, options?: ValidateURLOptions): ValidationResult<string>",
+      "parameters": [
+        {
+          "name": "value",
+          "type": "unknown",
+          "optional": false
+        },
+        {
+          "name": "options",
+          "type": "ValidateURLOptions",
+          "optional": true
+        }
+      ],
+      "returnType": "ValidationResult<string>",
+      "description": "Validates a URL string and returns a structured `ValidationResult<string>`.",
+      "browserCompatible": true,
+      "status": "implemented"
+    },
+    {
+      "name": "isValidJSON",
+      "kind": "function",
+      "module": "validation",
+      "importPath": "@rexbiswas/devkit",
+      "subpathImport": "@rexbiswas/devkit/validation",
+      "signature": "isValidJSON(value: unknown): value is string",
+      "parameters": [
+        {
+          "name": "value",
+          "type": "unknown",
+          "optional": false
+        }
+      ],
+      "returnType": "boolean",
+      "description": "Checks whether `value` is a valid JSON string.",
+      "browserCompatible": true,
+      "status": "implemented"
+    },
+    {
+      "name": "isValidString",
+      "kind": "function",
+      "module": "validation",
+      "importPath": "@rexbiswas/devkit",
+      "subpathImport": "@rexbiswas/devkit/validation",
+      "signature": "isValidString(value: unknown, options?: { allowEmpty?: boolean; }): value is string",
+      "parameters": [
+        {
+          "name": "value",
+          "type": "unknown",
+          "optional": false
+        },
+        {
+          "name": "options",
+          "type": "{ allowEmpty?: boolean; }",
+          "optional": true
+        }
+      ],
+      "returnType": "boolean",
+      "description": "Checks whether `value` is a string (optionally requiring non-empty content).",
+      "browserCompatible": true,
+      "status": "implemented"
+    },
+    {
+      "name": "isValidUUID",
+      "kind": "function",
+      "module": "validation",
+      "importPath": "@rexbiswas/devkit",
+      "subpathImport": "@rexbiswas/devkit/validation",
+      "signature": "isValidUUID(value: unknown, version?: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8): value is string",
+      "parameters": [
+        {
+          "name": "value",
+          "type": "unknown",
+          "optional": false
+        },
+        {
+          "name": "version",
+          "type": "1 | 2 | 8 | 3 | 4 | 5 | 6 | 7 | undefined",
+          "optional": true
+        }
+      ],
+      "returnType": "boolean",
+      "description": "Checks whether `value` is a valid UUID string (versions 1–8, or a specific version).",
+      "browserCompatible": true,
+      "status": "implemented"
+    },
+    {
+      "name": "validateAlphanumeric",
+      "kind": "function",
+      "module": "validation",
+      "importPath": "@rexbiswas/devkit",
+      "subpathImport": "@rexbiswas/devkit/validation",
+      "signature": "validateAlphanumeric(value: unknown, options?: FieldValidationOptions & { allowSpaces?: boolean; }): ValidationResult<string>",
+      "parameters": [
+        {
+          "name": "value",
+          "type": "unknown",
+          "optional": false
+        },
+        {
+          "name": "options",
+          "type": "FieldValidationOptions & { allowSpaces?: boolean; }",
+          "optional": true
+        }
+      ],
+      "returnType": "ValidationResult<string>",
+      "description": "Validates that `value` is a non-empty alphanumeric string (optionally allowing spaces).",
+      "browserCompatible": true,
+      "status": "implemented"
+    },
+    {
+      "name": "validateMaxLength",
+      "kind": "function",
+      "module": "validation",
+      "importPath": "@rexbiswas/devkit",
+      "subpathImport": "@rexbiswas/devkit/validation",
+      "signature": "validateMaxLength(value: unknown, max: number, options?: FieldValidationOptions): ValidationResult<string>",
+      "parameters": [
+        {
+          "name": "value",
+          "type": "unknown",
+          "optional": false
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "optional": false
+        },
+        {
+          "name": "options",
+          "type": "FieldValidationOptions",
+          "optional": true
+        }
+      ],
+      "returnType": "ValidationResult<string>",
+      "description": "Validates that `value` is a string with at most `max` Unicode code points.",
+      "browserCompatible": true,
+      "status": "implemented"
+    },
+    {
+      "name": "validateMinLength",
+      "kind": "function",
+      "module": "validation",
+      "importPath": "@rexbiswas/devkit",
+      "subpathImport": "@rexbiswas/devkit/validation",
+      "signature": "validateMinLength(value: unknown, min: number, options?: FieldValidationOptions): ValidationResult<string>",
+      "parameters": [
+        {
+          "name": "value",
+          "type": "unknown",
+          "optional": false
+        },
+        {
+          "name": "min",
+          "type": "number",
+          "optional": false
+        },
+        {
+          "name": "options",
+          "type": "FieldValidationOptions",
+          "optional": true
+        }
+      ],
+      "returnType": "ValidationResult<string>",
+      "description": "Validates that `value` is a string with at least `min` Unicode code points.",
+      "browserCompatible": true,
+      "status": "implemented"
+    },
+    {
+      "name": "validatePattern",
+      "kind": "function",
+      "module": "validation",
+      "importPath": "@rexbiswas/devkit",
+      "subpathImport": "@rexbiswas/devkit/validation",
+      "signature": "validatePattern(value: unknown, pattern: RegExp, options?: FieldValidationOptions & { code?: string; }): ValidationResult<string>",
+      "parameters": [
+        {
+          "name": "value",
+          "type": "unknown",
+          "optional": false
+        },
+        {
+          "name": "pattern",
+          "type": "RegExp",
+          "optional": false
+        },
+        {
+          "name": "options",
+          "type": "FieldValidationOptions & { code?: string; }",
+          "optional": true
+        }
+      ],
+      "returnType": "ValidationResult<string>",
+      "description": "Validates that `value` is a string matching `pattern`.",
+      "browserCompatible": true,
+      "status": "implemented"
+    },
+    {
+      "name": "validatePhone",
+      "kind": "function",
+      "module": "validation",
+      "importPath": "@rexbiswas/devkit",
+      "subpathImport": "@rexbiswas/devkit/validation",
+      "signature": "validatePhone(value: unknown, options?: FieldValidationOptions): ValidationResult<string>",
+      "parameters": [
+        {
+          "name": "value",
+          "type": "unknown",
+          "optional": false
+        },
+        {
+          "name": "options",
+          "type": "FieldValidationOptions",
+          "optional": true
+        }
+      ],
+      "returnType": "ValidationResult<string>",
+      "description": "Validates a practical international/E.164-style phone number (7–15 digits, optional leading `+`).",
+      "browserCompatible": true,
+      "status": "implemented"
+    },
+    {
+      "name": "validateRequired",
+      "kind": "function",
+      "module": "validation",
+      "importPath": "@rexbiswas/devkit",
+      "subpathImport": "@rexbiswas/devkit/validation",
+      "signature": "validateRequired<T>(value: T, options?: FieldValidationOptions & { trim?: boolean; }): ValidationResult<NonNullable<T>>",
+      "parameters": [
+        {
+          "name": "value",
+          "type": "T",
+          "optional": false
+        },
+        {
+          "name": "options",
+          "type": "FieldValidationOptions & { trim?: boolean; }",
+          "optional": true
+        }
+      ],
+      "returnType": "ValidationResult<NonNullable<T>>",
+      "description": "Validates that a value is present (not `null`, `undefined`, or an empty/whitespace-only string).",
+      "browserCompatible": true,
+      "status": "implemented"
+    },
+    {
+      "name": "isValidBoolean",
+      "kind": "function",
+      "module": "validation",
+      "importPath": "@rexbiswas/devkit",
+      "subpathImport": "@rexbiswas/devkit/validation",
+      "signature": "isValidBoolean(value: unknown): value is boolean",
+      "parameters": [
+        {
+          "name": "value",
+          "type": "unknown",
+          "optional": false
+        }
+      ],
+      "returnType": "boolean",
+      "description": "Checks whether `value` is a boolean.",
+      "browserCompatible": true,
+      "status": "implemented"
+    },
+    {
+      "name": "isValidDate",
+      "kind": "function",
+      "module": "validation",
+      "importPath": "@rexbiswas/devkit",
+      "subpathImport": "@rexbiswas/devkit/validation",
+      "signature": "isValidDate(value: unknown): value is Date",
+      "parameters": [
+        {
+          "name": "value",
+          "type": "unknown",
+          "optional": false
+        }
+      ],
+      "returnType": "boolean",
+      "description": "Checks whether `value` is a valid `Date` instance (non-NaN timestamp).",
+      "browserCompatible": true,
+      "status": "implemented"
+    },
+    {
+      "name": "isValidInteger",
+      "kind": "function",
+      "module": "validation",
+      "importPath": "@rexbiswas/devkit",
+      "subpathImport": "@rexbiswas/devkit/validation",
+      "signature": "isValidInteger(value: unknown): value is number",
+      "parameters": [
+        {
+          "name": "value",
+          "type": "unknown",
+          "optional": false
+        }
+      ],
+      "returnType": "boolean",
+      "description": "Checks whether `value` is a finite integer (`Number.isInteger`).",
+      "browserCompatible": true,
+      "status": "implemented"
+    },
+    {
+      "name": "isValidNumber",
+      "kind": "function",
+      "module": "validation",
+      "importPath": "@rexbiswas/devkit",
+      "subpathImport": "@rexbiswas/devkit/validation",
+      "signature": "isValidNumber(value: unknown): value is number",
+      "parameters": [
+        {
+          "name": "value",
+          "type": "unknown",
+          "optional": false
+        }
+      ],
+      "returnType": "boolean",
+      "description": "Checks whether `value` is a finite number (rejects `NaN`, `Infinity`, and `-Infinity`).",
+      "browserCompatible": true,
+      "status": "implemented"
+    },
+    {
+      "name": "validateFinite",
+      "kind": "function",
+      "module": "validation",
+      "importPath": "@rexbiswas/devkit",
+      "subpathImport": "@rexbiswas/devkit/validation",
+      "signature": "validateFinite(value: unknown, options?: FieldValidationOptions): ValidationResult<number>",
+      "parameters": [
+        {
+          "name": "value",
+          "type": "unknown",
+          "optional": false
+        },
+        {
+          "name": "options",
+          "type": "FieldValidationOptions",
+          "optional": true
+        }
+      ],
+      "returnType": "ValidationResult<number>",
+      "description": "Validates that `value` is a finite number (`!NaN` and `Number.isFinite`).",
+      "browserCompatible": true,
+      "status": "implemented"
+    },
+    {
+      "name": "validateInteger",
+      "kind": "function",
+      "module": "validation",
+      "importPath": "@rexbiswas/devkit",
+      "subpathImport": "@rexbiswas/devkit/validation",
+      "signature": "validateInteger(value: unknown, options?: FieldValidationOptions): ValidationResult<number>",
+      "parameters": [
+        {
+          "name": "value",
+          "type": "unknown",
+          "optional": false
+        },
+        {
+          "name": "options",
+          "type": "FieldValidationOptions",
+          "optional": true
+        }
+      ],
+      "returnType": "ValidationResult<number>",
+      "description": "Validates that `value` is an integer.",
+      "browserCompatible": true,
+      "status": "implemented"
+    },
+    {
+      "name": "validateMax",
+      "kind": "function",
+      "module": "validation",
+      "importPath": "@rexbiswas/devkit",
+      "subpathImport": "@rexbiswas/devkit/validation",
+      "signature": "validateMax(value: unknown, max: number, options?: FieldValidationOptions & { inclusive?: boolean; }): ValidationResult<number>",
+      "parameters": [
+        {
+          "name": "value",
+          "type": "unknown",
+          "optional": false
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "optional": false
+        },
+        {
+          "name": "options",
+          "type": "FieldValidationOptions & { inclusive?: boolean; }",
+          "optional": true
+        }
+      ],
+      "returnType": "ValidationResult<number>",
+      "description": "Validates that `value` is <= `max` (or < `max` when `inclusive = false`).",
+      "browserCompatible": true,
+      "status": "implemented"
+    },
+    {
+      "name": "validateMin",
+      "kind": "function",
+      "module": "validation",
+      "importPath": "@rexbiswas/devkit",
+      "subpathImport": "@rexbiswas/devkit/validation",
+      "signature": "validateMin(value: unknown, min: number, options?: FieldValidationOptions & { inclusive?: boolean; }): ValidationResult<number>",
+      "parameters": [
+        {
+          "name": "value",
+          "type": "unknown",
+          "optional": false
+        },
+        {
+          "name": "min",
+          "type": "number",
+          "optional": false
+        },
+        {
+          "name": "options",
+          "type": "FieldValidationOptions & { inclusive?: boolean; }",
+          "optional": true
+        }
+      ],
+      "returnType": "ValidationResult<number>",
+      "description": "Validates that `value` is >= `min` (or > `min` when `inclusive = false`).",
+      "browserCompatible": true,
+      "status": "implemented"
+    },
+    {
+      "name": "validateNegative",
+      "kind": "function",
+      "module": "validation",
+      "importPath": "@rexbiswas/devkit",
+      "subpathImport": "@rexbiswas/devkit/validation",
+      "signature": "validateNegative(value: unknown, options?: FieldValidationOptions & { allowZero?: boolean; }): ValidationResult<number>",
+      "parameters": [
+        {
+          "name": "value",
+          "type": "unknown",
+          "optional": false
+        },
+        {
+          "name": "options",
+          "type": "FieldValidationOptions & { allowZero?: boolean; }",
+          "optional": true
+        }
+      ],
+      "returnType": "ValidationResult<number>",
+      "description": "Validates that `value` is a negative finite number (`< 0`, or `<= 0` when `allowZero = true`).",
+      "browserCompatible": true,
+      "status": "implemented"
+    },
+    {
+      "name": "validatePositive",
+      "kind": "function",
+      "module": "validation",
+      "importPath": "@rexbiswas/devkit",
+      "subpathImport": "@rexbiswas/devkit/validation",
+      "signature": "validatePositive(value: unknown, options?: FieldValidationOptions & { allowZero?: boolean; }): ValidationResult<number>",
+      "parameters": [
+        {
+          "name": "value",
+          "type": "unknown",
+          "optional": false
+        },
+        {
+          "name": "options",
+          "type": "FieldValidationOptions & { allowZero?: boolean; }",
+          "optional": true
+        }
+      ],
+      "returnType": "ValidationResult<number>",
+      "description": "Validates that `value` is a positive finite number (`> 0`, or `>= 0` when `allowZero = true`).",
+      "browserCompatible": true,
+      "status": "implemented"
+    },
+    {
+      "name": "validateRange",
+      "kind": "function",
+      "module": "validation",
+      "importPath": "@rexbiswas/devkit",
+      "subpathImport": "@rexbiswas/devkit/validation",
+      "signature": "validateRange(value: unknown, min: number, max: number, options?: FieldValidationOptions & { inclusive?: boolean; }): ValidationResult<number>",
+      "parameters": [
+        {
+          "name": "value",
+          "type": "unknown",
+          "optional": false
+        },
+        {
+          "name": "min",
+          "type": "number",
+          "optional": false
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "optional": false
+        },
+        {
+          "name": "options",
+          "type": "FieldValidationOptions & { inclusive?: boolean; }",
+          "optional": true
+        }
+      ],
+      "returnType": "ValidationResult<number>",
+      "description": "Validates that `value` is within `[min, max]` (or `(min, max)` when `inclusive = false`).",
+      "browserCompatible": true,
+      "status": "implemented"
+    },
+    {
+      "name": "isValidArray",
+      "kind": "function",
+      "module": "validation",
+      "importPath": "@rexbiswas/devkit",
+      "subpathImport": "@rexbiswas/devkit/validation",
+      "signature": "isValidArray(value: unknown): value is unknown[]",
+      "parameters": [
+        {
+          "name": "value",
+          "type": "unknown",
+          "optional": false
+        }
+      ],
+      "returnType": "boolean",
+      "description": "Checks whether `value` is an array.",
+      "browserCompatible": true,
+      "status": "implemented"
+    },
+    {
+      "name": "isValidObject",
+      "kind": "function",
+      "module": "validation",
+      "importPath": "@rexbiswas/devkit",
+      "subpathImport": "@rexbiswas/devkit/validation",
+      "signature": "isValidObject(value: unknown): value is Record<string, unknown>",
+      "parameters": [
+        {
+          "name": "value",
+          "type": "unknown",
+          "optional": false
+        }
+      ],
+      "returnType": "boolean",
+      "description": "Checks whether `value` is a plain object (excluding `null`, arrays, `Date`, `RegExp`, etc.).",
+      "browserCompatible": true,
+      "status": "implemented"
+    },
+    {
+      "name": "validateObject",
+      "kind": "function",
+      "module": "validation",
+      "importPath": "@rexbiswas/devkit",
+      "subpathImport": "@rexbiswas/devkit/validation",
+      "signature": "validateObject(value: unknown, options?: FieldValidationOptions): ValidationResult<Record<string, unknown>>",
+      "parameters": [
+        {
+          "name": "value",
+          "type": "unknown",
+          "optional": false
+        },
+        {
+          "name": "options",
+          "type": "FieldValidationOptions",
+          "optional": true
+        }
+      ],
+      "returnType": "ValidationResult<Record<string, unknown>>",
+      "description": "Validates that `value` is a plain object.",
+      "browserCompatible": true,
+      "status": "implemented"
+    },
+    {
+      "name": "validateObjectShape",
+      "kind": "function",
+      "module": "validation",
+      "importPath": "@rexbiswas/devkit",
+      "subpathImport": "@rexbiswas/devkit/validation",
+      "signature": "validateObjectShape<S extends Record<string, Validator<unknown>>>(value: unknown, shape: S, options?: { field?: string; strict?: boolean; }): ValidationResult<{ [K in keyof S]: S[K] extends Validator<infer T> ? T : never; }>",
+      "parameters": [
+        {
+          "name": "value",
+          "type": "unknown",
+          "optional": false
+        },
+        {
+          "name": "shape",
+          "type": "S",
+          "optional": false
+        },
+        {
+          "name": "options",
+          "type": "{ field?: string; strict?: boolean; }",
+          "optional": true
+        }
+      ],
+      "returnType": "ValidationResult<{ [K in keyof S]: S[K] extends Validator<infer T> ? T : never; }>",
+      "description": "Validates a plain object against a flat or nested `shape` of `Validator` functions\nwithout mutating the input object.",
+      "browserCompatible": true,
+      "status": "implemented"
+    },
+    {
+      "name": "validateOptionalKeys",
+      "kind": "function",
+      "module": "validation",
+      "importPath": "@rexbiswas/devkit",
+      "subpathImport": "@rexbiswas/devkit/validation",
+      "signature": "validateOptionalKeys(value: unknown, allowedKeys: readonly string[], options?: { field?: string; }): ValidationResult<Record<string, unknown>>",
+      "parameters": [
+        {
+          "name": "value",
+          "type": "unknown",
+          "optional": false
+        },
+        {
+          "name": "allowedKeys",
+          "type": "readonly string[]",
+          "optional": false
+        },
+        {
+          "name": "options",
+          "type": "{ field?: string; }",
+          "optional": true
+        }
+      ],
+      "returnType": "ValidationResult<Record<string, unknown>>",
+      "description": "Validates that all own keys present on `value` are included in `allowedKeys`.",
+      "browserCompatible": true,
+      "status": "implemented"
+    },
+    {
+      "name": "validateRequiredKeys",
+      "kind": "function",
+      "module": "validation",
+      "importPath": "@rexbiswas/devkit",
+      "subpathImport": "@rexbiswas/devkit/validation",
+      "signature": "validateRequiredKeys<K extends string>(value: unknown, keys: readonly K[], options?: { field?: string; }): ValidationResult<Record<string, unknown>>",
+      "parameters": [
+        {
+          "name": "value",
+          "type": "unknown",
+          "optional": false
+        },
+        {
+          "name": "keys",
+          "type": "readonly K[]",
+          "optional": false
+        },
+        {
+          "name": "options",
+          "type": "{ field?: string; }",
+          "optional": true
+        }
+      ],
+      "returnType": "ValidationResult<Record<string, unknown>>",
+      "description": "Validates that `value` is a plain object containing all specified `keys` (with non-`undefined` values).",
+      "browserCompatible": true,
+      "status": "implemented"
+    },
+    {
+      "name": "arraySchema",
+      "kind": "function",
+      "module": "validation",
+      "importPath": "@rexbiswas/devkit",
+      "subpathImport": "@rexbiswas/devkit/validation",
+      "signature": "arraySchema<T>(itemSchema: Schema<T>, options?: ArraySchemaOptions): Schema<T[]>",
+      "parameters": [
+        {
+          "name": "itemSchema",
+          "type": "Schema<T>",
+          "optional": false
+        },
+        {
+          "name": "options",
+          "type": "ArraySchemaOptions",
+          "optional": true
+        }
+      ],
+      "returnType": "Schema<T[]>",
+      "description": "Creates a schema for validating arrays where every item matches `itemSchema`.",
+      "browserCompatible": true,
+      "status": "implemented"
+    },
+    {
+      "name": "booleanSchema",
+      "kind": "function",
+      "module": "validation",
+      "importPath": "@rexbiswas/devkit",
+      "subpathImport": "@rexbiswas/devkit/validation",
+      "signature": "booleanSchema(): Schema<boolean>",
+      "parameters": [],
+      "returnType": "Schema<boolean>",
+      "description": "Creates a schema for validating boolean values.",
+      "browserCompatible": true,
+      "status": "implemented"
+    },
+    {
+      "name": "createSchema",
+      "kind": "function",
+      "module": "validation",
+      "importPath": "@rexbiswas/devkit",
+      "subpathImport": "@rexbiswas/devkit/validation",
+      "signature": "createSchema<S extends Schema<unknown>>(schema: S): S",
+      "parameters": [
+        {
+          "name": "schema",
+          "type": "S",
+          "optional": false
+        }
+      ],
+      "returnType": "S",
+      "description": "Identity helper for defining a strongly typed schema.",
+      "browserCompatible": true,
+      "status": "implemented"
+    },
+    {
+      "name": "numberSchema",
+      "kind": "function",
+      "module": "validation",
+      "importPath": "@rexbiswas/devkit",
+      "subpathImport": "@rexbiswas/devkit/validation",
+      "signature": "numberSchema(options?: NumberSchemaOptions): Schema<number>",
+      "parameters": [
+        {
+          "name": "options",
+          "type": "NumberSchemaOptions",
+          "optional": true
+        }
+      ],
+      "returnType": "Schema<number>",
+      "description": "Creates a schema for validating finite numbers with optional bounds and integer/sign checks.",
+      "browserCompatible": true,
+      "status": "implemented"
+    },
+    {
+      "name": "objectSchema",
+      "kind": "function",
+      "module": "validation",
+      "importPath": "@rexbiswas/devkit",
+      "subpathImport": "@rexbiswas/devkit/validation",
+      "signature": "objectSchema<S extends Record<string, Schema<unknown>>>(shape: S, options?: ObjectSchemaOptions): Schema<{ [K in keyof S]: InferSchema<S[K]>; }>",
+      "parameters": [
+        {
+          "name": "shape",
+          "type": "S",
+          "optional": false
+        },
+        {
+          "name": "options",
+          "type": "ObjectSchemaOptions",
+          "optional": true
+        }
+      ],
+      "returnType": "Schema<{ [K in keyof S]: InferSchema<S[K]>; }>",
+      "description": "Creates a schema for validating plain objects with nested property schemas.",
+      "browserCompatible": true,
+      "status": "implemented"
+    },
+    {
+      "name": "optional",
+      "kind": "function",
+      "module": "validation",
+      "importPath": "@rexbiswas/devkit",
+      "subpathImport": "@rexbiswas/devkit/validation",
+      "signature": "optional<T>(schema: Schema<T>): Schema<T | undefined>",
+      "parameters": [
+        {
+          "name": "schema",
+          "type": "Schema<T>",
+          "optional": false
+        }
+      ],
+      "returnType": "Schema<T | undefined>",
+      "description": "Wraps a schema so that `undefined` values pass validation.",
+      "browserCompatible": true,
+      "status": "implemented"
+    },
+    {
+      "name": "required",
+      "kind": "function",
+      "module": "validation",
+      "importPath": "@rexbiswas/devkit",
+      "subpathImport": "@rexbiswas/devkit/validation",
+      "signature": "required<T>(schema: Schema<T | undefined>): Schema<Exclude<T, undefined>>",
+      "parameters": [
+        {
+          "name": "schema",
+          "type": "Schema<T | undefined>",
+          "optional": false
+        }
+      ],
+      "returnType": "Schema<Exclude<T, undefined>>",
+      "description": "Wraps a schema so that `undefined` and `null` are rejected with a `REQUIRED` error.",
+      "browserCompatible": true,
+      "status": "implemented"
+    },
+    {
+      "name": "stringSchema",
+      "kind": "function",
+      "module": "validation",
+      "importPath": "@rexbiswas/devkit",
+      "subpathImport": "@rexbiswas/devkit/validation",
+      "signature": "stringSchema(options?: StringSchemaOptions): Schema<string>",
+      "parameters": [
+        {
+          "name": "options",
+          "type": "StringSchemaOptions",
+          "optional": true
+        }
+      ],
+      "returnType": "Schema<string>",
+      "description": "Creates a schema for validating strings with optional length, pattern, email, URL, or UUID rules.",
+      "browserCompatible": true,
+      "status": "implemented"
+    },
+    {
+      "name": "validateSchema",
+      "kind": "function",
+      "module": "validation",
+      "importPath": "@rexbiswas/devkit",
+      "subpathImport": "@rexbiswas/devkit/validation",
+      "signature": "validateSchema<T>(schema: Schema<T>, value: unknown, field?: string): ValidationResult<T>",
+      "parameters": [
+        {
+          "name": "schema",
+          "type": "Schema<T>",
+          "optional": false
+        },
+        {
+          "name": "value",
+          "type": "unknown",
+          "optional": false
+        },
+        {
+          "name": "field",
+          "type": "string | undefined",
+          "optional": true
+        }
+      ],
+      "returnType": "ValidationResult<T>",
+      "description": "Validates `value` against `schema`, returning a structured `ValidationResult<T>`.",
+      "browserCompatible": true,
+      "status": "implemented"
     }
   ],
   "types": [
@@ -1627,6 +2858,104 @@
       "kind": "interface",
       "module": "async",
       "importPath": "@rexbiswas/devkit/core",
+      "description": null
+    },
+    {
+      "name": "NormalizeInputOptions",
+      "kind": "interface",
+      "module": "security",
+      "importPath": "@rexbiswas/devkit/security",
+      "description": null
+    },
+    {
+      "name": "SanitizeStringOptions",
+      "kind": "interface",
+      "module": "security",
+      "importPath": "@rexbiswas/devkit/security",
+      "description": null
+    },
+    {
+      "name": "UnicodeNormalizationForm",
+      "kind": "type",
+      "module": "security",
+      "importPath": "@rexbiswas/devkit/security",
+      "description": null
+    },
+    {
+      "name": "FieldValidationOptions",
+      "kind": "interface",
+      "module": "validation",
+      "importPath": "@rexbiswas/devkit/validation",
+      "description": null
+    },
+    {
+      "name": "ValidationError",
+      "kind": "interface",
+      "module": "validation",
+      "importPath": "@rexbiswas/devkit/validation",
+      "description": "Structured validation error describing a single validation failure."
+    },
+    {
+      "name": "ValidationResult",
+      "kind": "type",
+      "module": "validation",
+      "importPath": "@rexbiswas/devkit/validation",
+      "description": "Discriminated union representing the outcome of a validation check."
+    },
+    {
+      "name": "Validator",
+      "kind": "type",
+      "module": "validation",
+      "importPath": "@rexbiswas/devkit/validation",
+      "description": "Function signature for composable validators."
+    },
+    {
+      "name": "ValidateURLOptions",
+      "kind": "interface",
+      "module": "validation",
+      "importPath": "@rexbiswas/devkit/validation",
+      "description": null
+    },
+    {
+      "name": "ArraySchemaOptions",
+      "kind": "interface",
+      "module": "validation",
+      "importPath": "@rexbiswas/devkit/validation",
+      "description": null
+    },
+    {
+      "name": "InferSchema",
+      "kind": "type",
+      "module": "validation",
+      "importPath": "@rexbiswas/devkit/validation",
+      "description": "Infers the TypeScript output type `T` from a `Schema<T>`."
+    },
+    {
+      "name": "NumberSchemaOptions",
+      "kind": "interface",
+      "module": "validation",
+      "importPath": "@rexbiswas/devkit/validation",
+      "description": null
+    },
+    {
+      "name": "ObjectSchemaOptions",
+      "kind": "interface",
+      "module": "validation",
+      "importPath": "@rexbiswas/devkit/validation",
+      "description": null
+    },
+    {
+      "name": "Schema",
+      "kind": "interface",
+      "module": "validation",
+      "importPath": "@rexbiswas/devkit/validation",
+      "description": "Composable schema descriptor capable of validating unknown values into type `T`."
+    },
+    {
+      "name": "StringSchemaOptions",
+      "kind": "interface",
+      "module": "validation",
+      "importPath": "@rexbiswas/devkit/validation",
       "description": null
     }
   ]

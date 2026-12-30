@@ -4,6 +4,13 @@
   "latestTag": "v0.2.2",
   "versions": [
     {
+      "version": "Unreleased",
+      "tag": "vUnreleased",
+      "date": null,
+      "githubReleaseUrl": "https://github.com/Rexbiswas/rex-devkit/releases/tag/vUnreleased",
+      "npmUrl": "https://www.npmjs.com/package/@rexbiswas/devkit/v/Unreleased"
+    },
+    {
       "version": "0.2.1",
       "tag": "v0.2.1",
       "date": "2026-12-16",

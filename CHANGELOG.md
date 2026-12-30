@@ -5,6 +5,15 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- **Phase 3 — Security & Validation Engine**:
+  - `security` (`@rexbiswas/devkit/security`): `normalizeInput`, `sanitizeString`, `sanitizeHTMLText`, `stripHTMLTags`, `safeCompare`, `constantTimeCompare`, `secureRandomBytes`, `secureRandomInt`, `secureRandomString`, `secureRandomUUID`, `encodeBase64`, `decodeBase64`, `encodeBase64URL`, `decodeBase64URL`, plus `escapeHTML` re-export.
+  - `validation` (`@rexbiswas/devkit/validation`): `ValidationResult<T>` & `ValidationError`, primitive guards (`isValidEmail`, `isValidURL`, `isValidUUID`, `isValidJSON`, `isValidString`, `isValidNumber`, `isValidInteger`, `isValidBoolean`, `isValidDate`, `isValidArray`, `isValidObject`), string/number/object validators, and composable schema engine (`stringSchema`, `numberSchema`, `booleanSchema`, `arraySchema`, `objectSchema`, `optional`, `required`, `createSchema`, `validateSchema`, `InferSchema`).
+  - Updated `scripts/generate-website-data.mjs` to index `security` and `validation` exports and metadata.
+
 ## [0.2.1] - 2026-12-16
 
 ### Changed
