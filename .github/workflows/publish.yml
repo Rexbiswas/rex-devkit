@@ -113,7 +113,7 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '22'
-          registry-url: 'https://github.com'
+          registry-url: 'https://npm.pkg.github.com'
           scope: '@rexbiswas'
 
       - name: Install dependencies & build
@@ -122,7 +122,7 @@ jobs:
           npm run build
 
       - name: Publish to GitHub Packages
-        run: npm publish --registry=https://github.com
+        run: npm publish --registry=https://npm.pkg.github.com
         env:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
