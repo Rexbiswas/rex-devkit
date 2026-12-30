@@ -13,6 +13,14 @@
   ],
   "author": "Rex Biswas",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Rexbiswas/rex-devkit.git"
+  },
+  "homepage": "https://github.com/Rexbiswas/rex-devkit#readme",
+  "bugs": {
+    "url": "https://github.com/Rexbiswas/rex-devkit/issues"
+  },
   "type": "module",
   "sideEffects": false,
   "engines": {
