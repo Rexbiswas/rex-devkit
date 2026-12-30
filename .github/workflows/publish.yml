@@ -11,7 +11,7 @@ on:
         required: true
         type: string
       skip_npm_publish:
-        description: 'Skip npm publish (use for retrying website sync only)'
+        description: 'Skip npm publish (use for retrying website sync or GitHub Packages only)'
         required: false
         default: false
         type: boolean
@@ -93,6 +93,39 @@ jobs:
           echo "::error::Could not confirm ${PKG_NAME}@${PKG_VERSION} on npm."
           exit 1
 
+  publish-github-packages:
+    name: Publish to GitHub Packages
+    needs: publish
+    if: success()
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+      packages: write
+
+    steps:
+      - name: Checkout rex-devkit
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.publish.outputs.tag }}
+
+      - name: Setup Node.js for GitHub Packages
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22.14.0'
+          registry-url: 'https://github.com'
+          scope: '@rexbiswas'
+
+      - name: Install dependencies & build
+        run: |
+          npm ci
+          npm run build
+
+      - name: Publish to GitHub Packages
+        run: npm publish --registry=https://github.com
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
   sync-website:
     name: Generate Metadata & Sync rexdev-web
     needs: publish
@@ -167,6 +200,7 @@ jobs:
             echo "- **Release Tag:** \`${{ needs.publish.outputs.tag }}\`"
             echo "- **Commit:** \`${{ github.sha }}\`"
             echo "- **npm Publication:** ${{ needs.publish.result }}"
+            echo "- **GitHub Packages:** ${{ needs.publish-github-packages.result }}"
             echo "- **Website Sync (rexdev-web):** ${{ job.status }}"
             echo "- **Workflow Run:** ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
           } >> "$GITHUB_STEP_SUMMARY"
