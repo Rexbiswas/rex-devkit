@@ -1,10 +1,10 @@
 {
   "_generated": true,
-  "latest": "0.2.2",
+  "latest": "0.3.0",
   "releases": [
     {
-      "version": "Unreleased",
-      "date": null,
+      "version": "0.3.0",
+      "date": "2026-12-30",
       "sections": {
         "Added": [
           "**Phase 3 — Security & Validation Engine**:",

@@ -1,14 +1,14 @@
 {
   "_generated": true,
-  "latest": "0.2.2",
-  "latestTag": "v0.2.2",
+  "latest": "0.3.0",
+  "latestTag": "v0.3.0",
   "versions": [
     {
-      "version": "Unreleased",
-      "tag": "vUnreleased",
-      "date": null,
-      "githubReleaseUrl": "https://github.com/Rexbiswas/rex-devkit/releases/tag/vUnreleased",
-      "npmUrl": "https://www.npmjs.com/package/@rexbiswas/devkit/v/Unreleased"
+      "version": "0.3.0",
+      "tag": "v0.3.0",
+      "date": "2026-12-30",
+      "githubReleaseUrl": "https://github.com/Rexbiswas/rex-devkit/releases/tag/v0.3.0",
+      "npmUrl": "https://www.npmjs.com/package/@rexbiswas/devkit/v/0.3.0"
     },
     {
       "version": "0.2.1",

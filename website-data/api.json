@@ -1,6 +1,6 @@
 {
   "_generated": true,
-  "version": "0.2.2",
+  "version": "0.3.0",
   "functionCount": 114,
   "entries": [
     {
@@ -22,9 +22,9 @@
       "module": "shared",
       "importPath": "@rexbiswas/devkit",
       "subpathImport": null,
-      "signature": "const PACKAGE_VERSION: \"0.2.1\"",
+      "signature": "const PACKAGE_VERSION: \"0.3.0\"",
       "parameters": [],
-      "returnType": "\"0.2.1\"",
+      "returnType": "\"0.3.0\"",
       "description": "Current semantic version of the Rex DevKit package.",
       "browserCompatible": true,
       "status": "implemented"

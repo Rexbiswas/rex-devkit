@@ -1,6 +1,6 @@
 {
   "_generated": true,
-  "version": "0.2.2",
+  "version": "0.3.0",
   "modules": [
     {
       "id": "ai",
@@ -153,7 +153,12 @@
           "subpathImport": "@rexbiswas/devkit/core",
           "status": "implemented",
           "functionCount": 4,
-          "functions": ["generateId", "generateUUID", "generateNanoId", "generateShortId"]
+          "functions": [
+            "generateId",
+            "generateUUID",
+            "generateNanoId",
+            "generateShortId"
+          ]
         }
       ]
     },
@@ -398,7 +403,12 @@
       "subpathImport": "@rexbiswas/devkit/core",
       "status": "implemented",
       "functionCount": 4,
-      "functions": ["generateId", "generateUUID", "generateNanoId", "generateShortId"]
+      "functions": [
+        "generateId",
+        "generateUUID",
+        "generateNanoId",
+        "generateShortId"
+      ]
     }
   ]
 }
